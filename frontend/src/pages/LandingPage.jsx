@@ -200,10 +200,52 @@ export default function LandingPage() {
   const [showRoleModal, setShowRoleModal] = useState(false);
   const [selectedRole, setSelectedRole] = useState("user");
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
-
+  const [activeSection, setActiveSection] = useState("#home");
   const dark = isDarkMode;
   const t = (key) =>
     content[language === "hi" ? "hi" : "en"][key] ?? content.en[key] ?? key;
+  const [leadForm, setLeadForm] = useState({
+    name: "",
+    email: "",
+    mobile: "",
+    description: "",
+  });
+
+  const [leadLoading, setLeadLoading] = useState(false);
+  const [leadSuccess, setLeadSuccess] = useState(false);
+
+  const handleLeadSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLeadLoading(true);
+
+      const response = await fetch("/api/public/client-enquiries", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(leadForm),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to submit enquiry");
+      }
+
+      setLeadSuccess(true);
+      setLeadForm({
+        name: "",
+        email: "",
+        mobile: "",
+        description: "",
+      });
+    } catch (error) {
+      console.error("Enquiry error:", error);
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setLeadLoading(false);
+    }
+  };
 
   useEffect(() => {
     if (!showRoleModal) return undefined;
@@ -242,9 +284,11 @@ export default function LandingPage() {
   };
 
   const navItems = [
+    { label: t("home"), href: "#home" },
     { label: t("features"), href: "#features" },
     { label: t("how"), href: "#how-it-works" },
     { label: t("why"), href: "#why-us" },
+    { label: "Become a Client", href: "#become-client" },
   ];
 
   const surface = dark
@@ -255,62 +299,52 @@ export default function LandingPage() {
 
   return (
     <main
-      className={`relative isolate min-h-screen overflow-hidden font-sans ${dark ? "bg-[#080b14] text-white" : "bg-[#f8f9ff] text-slate-900"}`}
+      className={`pt-20 relative isolate min-h-screen overflow-hidden font-sans ${dark ? "bg-[#080b14] text-white" : "bg-[#f8f9ff] text-slate-900"}`}
     >
-      {/* Animated ambient background — Tailwind utilities + Framer Motion, no CSS file */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <motion.div
-          className="absolute -left-48 top-20 h-[28rem] w-[28rem] rounded-full bg-violet-600/20 blur-[110px]"
-          animate={{ x: [0, 65, 0], y: [0, -35, 0], scale: [1, 1.15, 1] }}
-          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute -right-48 top-[28rem] h-[30rem] w-[30rem] rounded-full bg-sky-500/20 blur-[115px]"
-          animate={{ x: [0, -55, 0], y: [0, 45, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute left-1/3 top-[95rem] h-96 w-96 rounded-full bg-fuchsia-500/10 blur-[110px]"
-          animate={{ scale: [1, 1.25, 1], opacity: [0.35, 0.7, 0.35] }}
-          transition={{ duration: 12, repeat: Infinity }}
-        />
-        <div
-          className="absolute inset-0 opacity-[0.12]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(130,145,190,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(130,145,190,.15) 1px, transparent 1px)",
-            backgroundSize: "54px 54px",
-            maskImage: "linear-gradient(to bottom, black, transparent 75%)",
-          }}
-        />
-      </div>
-
       <header
-        className={`relative z-30 mx-auto flex h-[76px] w-[min(1240px,calc(100%-36px))] items-center justify-between border-b ${dark ? "border-white/10" : "border-slate-200"}`}
+        className={`px-24 fixed left-0 right-0 top-0 z-50 mx-auto flex h-17 w-full items-center justify-between border-b backdrop-blur-xl transition-colors duration-300 ${
+          dark
+            ? "border-white/10 bg-[#080b14]/90"
+            : "border-slate-200 bg-white/90"
+        }`}
       >
         <a
           href="#home"
           className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight"
         >
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-sky-400 text-white shadow-lg shadow-violet-500/30">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-violet-500 to-sky-400 text-white shadow-lg shadow-violet-500/30">
             <Bot size={22} />
           </span>
           Aiva<span className="text-violet-500">.</span>
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`text-sm transition hover:text-violet-500 ${muted}`}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
         <div className="flex items-center gap-2">
+          <nav className="hidden items-center gap-9 md:flex">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href;
+
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setActiveSection(item.href)}
+                  className={`relative py-2 text-sm font-semibold transition-all duration-300 ${
+                    isActive
+                      ? "text-violet-500"
+                      : `${muted} hover:text-violet-500`
+                  }`}
+                >
+                  {item.label}
+
+                  <span
+                    className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-gradient-to-r from-violet-500 to-blue-500 transition-all duration-300 ${
+                      isActive ? "w-full" : "w-0"
+                    }`}
+                  />
+                </a>
+              );
+            })}
+          </nav>
           <div className="my-1 border-t border-gray-100 dark:border-white/10" />
           <div className="px-2 py-1">
             <LanguageSwitcher
@@ -327,7 +361,7 @@ export default function LandingPage() {
           </button>
           <button
             onClick={() => setShowRoleModal(true)}
-            className="hidden h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-500 px-4 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition hover:-translate-y-0.5 sm:flex"
+            className="hidden h-10 items-center gap-2 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 px-4 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition hover:-translate-y-0.5 sm:flex"
           >
             {t("login")} <ArrowUpRight size={16} />
           </button>
@@ -347,7 +381,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className={`absolute left-4 right-4 top-[70px] z-20 flex flex-col rounded-2xl border p-3 shadow-2xl md:hidden ${surface}`}
+            className={`absolute left-4 right-4 top-17.5 z-20 flex flex-col rounded-2xl border p-3 shadow-2xl md:hidden ${surface}`}
           >
             {navItems.map((item) => (
               <a
@@ -374,7 +408,7 @@ export default function LandingPage() {
 
       <section
         id="home"
-        className="mx-auto grid min-h-[610px] w-[min(1160px,calc(100%-40px))] items-center gap-12 py-16 lg:grid-cols-2 lg:py-20"
+        className="scroll-mt-24 mx-auto grid min-h-152.5 w-[min(1160px,calc(100%-40px))] items-center gap-12 py-16 lg:grid-cols-2 lg:py-20"
       >
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -389,7 +423,7 @@ export default function LandingPage() {
             className={`mt-7 text-5xl font-extrabold leading-[1.1] tracking-[-.055em] sm:text-6xl xl:text-[68px] ${heading}`}
           >
             {t("h1")}{" "}
-            <span className="bg-gradient-to-r from-violet-500 via-sky-400 to-emerald-300 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-violet-500 via-sky-400 to-emerald-300 bg-clip-text text-transparent">
               {t("h2")}
             </span>{" "}
             {t("h3")}
@@ -400,7 +434,7 @@ export default function LandingPage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <button
               onClick={() => setShowRoleModal(true)}
-              className="inline-flex h-12 items-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-500 px-6 text-sm font-bold text-white shadow-xl shadow-violet-500/25 transition hover:-translate-y-1 hover:shadow-violet-500/40"
+              className="inline-flex h-12 items-center gap-3 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 px-6 text-sm font-bold text-white shadow-xl shadow-violet-500/25 transition hover:-translate-y-1 hover:shadow-violet-500/40"
             >
               {t("start")} <ArrowRight size={18} />
             </button>
@@ -435,20 +469,20 @@ export default function LandingPage() {
           initial={{ opacity: 0, scale: 0.92, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.12 }}
-          className="relative mx-auto flex min-h-[460px] w-full max-w-[510px] items-center justify-center"
+          className="relative mx-auto flex min-h-115 w-full max-w-127.5 items-center justify-center"
         >
-          <div className="absolute h-[300px] w-[430px] max-w-full rotate-[-22deg] rounded-[50%] border border-violet-400/20" />
-          <div className="absolute h-[390px] w-[340px] max-w-full rotate-45 rounded-[50%] border border-sky-400/15" />
+          <div className="absolute h-75 w-107.5 max-w-full rotate-[-22deg] rounded-[50%] border border-violet-400/20" />
+          <div className="absolute h-97.5 w-85 max-w-full rotate-45 rounded-[50%] border border-sky-400/15" />
           <motion.div
             animate={{ y: [0, -12, 0], rotate: [-1.5, -2.5, -1.5] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className={`relative z-10 w-full max-w-[390px] overflow-hidden rounded-[24px] border shadow-[0_35px_90px_rgba(0,0,0,.35)] backdrop-blur-2xl ${dark ? "border-violet-300/25 bg-[#111626]/90" : "border-violet-200 bg-white/90"}`}
+            className={`relative z-10 w-full max-w-97.5 overflow-hidden rounded-3xl border shadow-[0_35px_90px_rgba(0,0,0,.35)] backdrop-blur-2xl ${dark ? "border-violet-300/25 bg-[#111626]/90" : "border-violet-200 bg-white/90"}`}
           >
             <div
               className={`flex items-center justify-between border-b px-5 py-4 ${dark ? "border-white/10" : "border-slate-100"}`}
             >
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-sky-400 text-white">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-violet-500 to-sky-400 text-white">
                   <Bot size={20} />
                 </span>
                 <div>
@@ -462,31 +496,31 @@ export default function LandingPage() {
               </div>
               <span className={muted}>•••</span>
             </div>
-            <div className="min-h-[275px] space-y-4 p-5">
+            <div className="min-h-68.75 space-y-4 p-5">
               <p className={`text-center text-[8px] tracking-[2px] ${muted}`}>
                 TODAY
               </p>
               <div className="flex items-start gap-2">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-violet-500 to-sky-400 text-white">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-linear-to-br from-violet-500 to-sky-400 text-white">
                   <Bot size={14} />
                 </span>
                 <p
-                  className={`max-w-[275px] rounded-r-xl rounded-bl-xl border p-3 text-[11px] leading-5 ${dark ? "border-white/10 bg-white/5" : "border-slate-100 bg-slate-50"}`}
+                  className={`max-w-68.75 rounded-r-xl rounded-bl-xl border p-3 text-[11px] leading-5 ${dark ? "border-white/10 bg-white/5" : "border-slate-100 bg-slate-50"}`}
                 >
                   {t("hello")}
                 </p>
               </div>
               <div className="flex justify-end">
-                <p className="max-w-[270px] rounded-l-xl rounded-br-xl bg-gradient-to-r from-violet-600 to-blue-500 p-3 text-[11px] leading-5 text-white">
+                <p className="max-w-67.5 rounded-l-xl rounded-br-xl bg-linear-to-r from-violet-600 to-blue-500 p-3 text-[11px] leading-5 text-white">
                   {t("question")}
                 </p>
               </div>
               <div className="flex items-start gap-2">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-violet-500 to-sky-400 text-white">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-linear-to-br from-violet-500 to-sky-400 text-white">
                   <Bot size={14} />
                 </span>
                 <p
-                  className={`max-w-[275px] rounded-r-xl rounded-bl-xl border p-3 text-[11px] leading-5 ${dark ? "border-white/10 bg-white/5" : "border-slate-100 bg-slate-50"}`}
+                  className={`max-w-68.75 rounded-r-xl rounded-bl-xl border p-3 text-[11px] leading-5 ${dark ? "border-white/10 bg-white/5" : "border-slate-100 bg-slate-50"}`}
                 >
                   {t("answer")}
                 </p>
@@ -536,7 +570,7 @@ export default function LandingPage() {
       </section>
 
       <section
-        className={`mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-1 border-y py-6 sm:grid-cols-3 ${dark ? "border-white/10" : "border-slate-200"}`}
+        className={`scroll-mt-24 mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-1 border-y py-6 sm:grid-cols-3 ${dark ? "border-white/10" : "border-slate-200"}`}
       >
         {[
           ["24/7", "Always-on assistance"],
@@ -567,7 +601,7 @@ export default function LandingPage() {
 
       <section
         id="features"
-        className="mx-auto w-[min(1160px,calc(100%-40px))] py-24"
+        className="scroll-mt-24 mx-auto w-[min(1160px,calc(100%-40px))] py-24"
       >
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <span className="text-[10px] font-extrabold uppercase tracking-[2px] text-violet-500">
@@ -589,7 +623,7 @@ export default function LandingPage() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
               whileHover={{ y: -7 }}
-              className={`group relative min-h-[220px] rounded-2xl border p-6 shadow-sm backdrop-blur-xl transition hover:border-violet-400/50 hover:shadow-xl hover:shadow-violet-500/5 ${surface}`}
+              className={`group relative min-h-55 rounded-2xl border p-6 shadow-sm backdrop-blur-xl transition hover:border-violet-400/50 hover:shadow-xl hover:shadow-violet-500/5 ${surface}`}
             >
               <span
                 className={`mb-6 grid h-12 w-12 place-items-center rounded-2xl ${color}`}
@@ -609,7 +643,7 @@ export default function LandingPage() {
 
       <section
         id="how-it-works"
-        className={`border-y py-20 ${dark ? "border-white/10 bg-white/[.02]" : "border-slate-200 bg-violet-50/50"}`}
+        className={`scroll-mt-24 border-y py-20 ${dark ? "border-white/10 bg-white/2" : "border-slate-200 bg-violet-50/50"}`}
       >
         <div className="mx-auto w-[min(1160px,calc(100%-40px))]">
           <div className="mb-12 text-center">
@@ -645,7 +679,7 @@ export default function LandingPage() {
 
       <section
         id="why-us"
-        className="mx-auto w-[min(1160px,calc(100%-40px))] py-24"
+        className="scroll-mt-24 mx-auto w-[min(1160px,calc(100%-40px))] py-24"
       >
         <div
           className={`grid items-center gap-10 overflow-hidden rounded-[26px] border p-7 sm:p-12 lg:grid-cols-2 ${surface}`}
@@ -670,22 +704,22 @@ export default function LandingPage() {
             </ul>
             <button
               onClick={() => setShowRoleModal(true)}
-              className="inline-flex h-12 items-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-500 px-6 text-sm font-bold text-white shadow-lg shadow-violet-500/20"
+              className="inline-flex h-12 items-center gap-3 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 px-6 text-sm font-bold text-white shadow-lg shadow-violet-500/20"
             >
               {t("start")} <ArrowRight size={18} />
             </button>
           </div>
-          <div className="relative flex min-h-[300px] items-center justify-center">
+          <div className="relative flex min-h-75 items-center justify-center">
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
-              className="absolute h-[280px] w-[280px] rounded-full border border-dashed border-violet-400/30"
+              className="absolute h-70 w-70 rounded-full border border-dashed border-violet-400/30"
             />
             <div className="absolute h-64 w-64 rounded-full bg-violet-500/20 blur-3xl" />
             <motion.div
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 5, repeat: Infinity }}
-              className="relative grid h-44 w-44 place-items-center rounded-full border border-violet-300/40 bg-gradient-to-br from-violet-400 to-indigo-800 text-white shadow-[0_0_80px_rgba(139,92,246,.45)]"
+              className="relative grid h-44 w-44 place-items-center rounded-full border border-violet-300/40 bg-linear-to-br from-violet-400 to-indigo-800 text-white shadow-[0_0_80px_rgba(139,92,246,.45)]"
             >
               <Bot size={75} strokeWidth={1.2} />
             </motion.div>
@@ -708,7 +742,262 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="mx-auto w-[min(1160px,calc(100%-40px))] pb-24">
+      <section id="become-client" className="scroll-mt-24">
+        <div
+          className={`relative overflow-hidden  border px-5 py-12 sm:px-10 sm:py-16 ${
+            dark
+              ? "border-violet-500/20 bg-[#090d1b]"
+              : "border-violet-100 bg-linear-to-br from-violet-50 via-white to-blue-50"
+          }`}
+        >
+          {/* Background Glow */}
+          <div className="pointer-events-none absolute -left-32 top-0 h-72 w-72 rounded-full bg-violet-600/15 blur-[100px]" />
+          <div className="pointer-events-none absolute -right-32 bottom-0 h-72 w-72 rounded-full bg-blue-500/15 blur-[100px]" />
+
+          <div className="relative z-10 mx-auto max-w-3xl">
+            {/* Heading */}
+            <div className="mb-10 text-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[2px] text-violet-500">
+                <Sparkles size={14} />
+                Become Our Client
+              </span>
+
+              <h2
+                className={`mt-6 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl ${
+                  dark ? "text-white" : "text-slate-900"
+                }`}
+              >
+                Build Your Own{" "}
+                <span className="bg-linear-to-r from-violet-500 via-indigo-500 to-sky-400 bg-clip-text text-transparent">
+                  AI Chatbot
+                </span>
+                <br className="hidden sm:block" /> For Your Business
+              </h2>
+
+              <p
+                className={`mx-auto mt-5 max-w-2xl text-sm leading-7 sm:text-base ${
+                  dark ? "text-slate-400" : "text-slate-600"
+                }`}
+              >
+                Ready to make your business smarter with AI? Share your
+                requirements with us and let's create a powerful, customized
+                chatbot that transforms the way you connect with your customers.
+              </p>
+            </div>
+
+            {/* Form Card */}
+            <div
+              className={`relative overflow-hidden rounded-3xl border p-5 shadow-2xl sm:p-8 ${
+                dark
+                  ? "border-white/10 bg-[#111629]/90 shadow-black/20"
+                  : "border-white bg-white/90 shadow-violet-900/10"
+              }`}
+            >
+              {/* Card Top Glow */}
+              <div className="absolute left-1/4 right-1/4 top-0 h-0.5 bg-linear-to-r from-transparent via-violet-500 to-transparent" />
+
+              <div className="mb-7 text-center">
+                <h3
+                  className={`text-xl font-extrabold sm:text-2xl ${
+                    dark ? "text-white" : "text-slate-900"
+                  }`}
+                >
+                  Let's Get Started
+                </h3>
+                <p className={`mt-2 text-xs sm:text-sm ${muted}`}>
+                  Fill in your details and our team will get in touch with you.
+                </p>
+              </div>
+
+              {leadSuccess ? (
+                <div className="rounded-2xl bg-emerald-500/10 p-8 text-center">
+                  <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-emerald-500/15">
+                    <Check size={36} className="text-emerald-500" />
+                  </div>
+
+                  <h3 className="mt-5 text-xl font-bold">Request Submitted!</h3>
+
+                  <p className={`mt-2 text-sm ${muted}`}>
+                    Thank you for your interest. Our team will contact you soon.
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => setLeadSuccess(false)}
+                    className="mt-5 text-sm font-bold text-violet-500 transition hover:text-blue-500"
+                  >
+                    Submit Another Request →
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleLeadSubmit} className="space-y-5">
+                  {/* Name + Email */}
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        className={`mb-2 block text-xs font-bold ${
+                          dark ? "text-slate-300" : "text-slate-700"
+                        }`}
+                      >
+                        Full Name <span className="text-violet-500">*</span>
+                      </label>
+
+                      <input
+                        type="text"
+                        required
+                        minLength={2}
+                        placeholder="Enter your full name"
+                        value={leadForm.name}
+                        onChange={(e) =>
+                          setLeadForm({ ...leadForm, name: e.target.value })
+                        }
+                        className={`h-12 w-full rounded-xl border px-4 text-sm outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 ${
+                          dark
+                            ? "border-white/10 bg-[#090e1d] text-white placeholder:text-slate-600"
+                            : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400"
+                        }`}
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        className={`mb-2 block text-xs font-bold ${
+                          dark ? "text-slate-300" : "text-slate-700"
+                        }`}
+                      >
+                        Email Address <span className="text-violet-500">*</span>
+                      </label>
+
+                      <input
+                        type="email"
+                        required
+                        placeholder="you@example.com"
+                        value={leadForm.email}
+                        onChange={(e) =>
+                          setLeadForm({ ...leadForm, email: e.target.value })
+                        }
+                        className={`h-12 w-full rounded-xl border px-4 text-sm outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 ${
+                          dark
+                            ? "border-white/10 bg-[#090e1d] text-white placeholder:text-slate-600"
+                            : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400"
+                        }`}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Mobile */}
+                  <div>
+                    <label
+                      className={`mb-2 block text-xs font-bold ${
+                        dark ? "text-slate-300" : "text-slate-700"
+                      }`}
+                    >
+                      Mobile Number <span className="text-violet-500">*</span>
+                    </label>
+
+                    <div
+                      className={`flex h-12 overflow-hidden rounded-xl border transition focus-within:border-violet-500 focus-within:ring-4 focus-within:ring-violet-500/10 ${
+                        dark
+                          ? "border-white/10 bg-[#090e1d]"
+                          : "border-slate-200 bg-slate-50"
+                      }`}
+                    >
+                      <span
+                        className={`flex items-center border-r px-4 text-sm ${
+                          dark
+                            ? "border-white/10 text-slate-400"
+                            : "border-slate-200 text-slate-600"
+                        }`}
+                      >
+                        +91
+                      </span>
+
+                      <input
+                        type="tel"
+                        required
+                        inputMode="numeric"
+                        pattern="[0-9]{10}"
+                        maxLength={10}
+                        placeholder="Enter 10 digit mobile number"
+                        value={leadForm.mobile}
+                        onChange={(e) =>
+                          setLeadForm({
+                            ...leadForm,
+                            mobile: e.target.value
+                              .replace(/\D/g, "")
+                              .slice(0, 10),
+                          })
+                        }
+                        className={`h-full min-w-0 flex-1 bg-transparent px-4 text-sm outline-none ${
+                          dark
+                            ? "text-white placeholder:text-slate-600"
+                            : "text-slate-900 placeholder:text-slate-400"
+                        }`}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  <div>
+                    <label
+                      className={`mb-2 block text-xs font-bold ${
+                        dark ? "text-slate-300" : "text-slate-700"
+                      }`}
+                    >
+                      Business / Requirements{" "}
+                      <span className="text-violet-500">*</span>
+                    </label>
+
+                    <textarea
+                      required
+                      minLength={10}
+                      rows={5}
+                      placeholder="Tell us about your business and what type of AI chatbot you want..."
+                      value={leadForm.description}
+                      onChange={(e) =>
+                        setLeadForm({
+                          ...leadForm,
+                          description: e.target.value,
+                        })
+                      }
+                      className={`w-full resize-none rounded-xl border p-4 text-sm leading-6 outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 ${
+                        dark
+                          ? "border-white/10 bg-[#090e1d] text-white placeholder:text-slate-600"
+                          : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400"
+                      }`}
+                    />
+                  </div>
+
+                  {/* Submit Button */}
+                  <button
+                    type="submit"
+                    disabled={leadLoading}
+                    className="group flex h-13 w-full items-center justify-center gap-3 rounded-xl bg-linear-to-r from-violet-600 via-indigo-600 to-blue-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-500/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-500/30 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {leadLoading ? "Submitting..." : "Get My AI Chatbot"}
+                    {!leadLoading && (
+                      <ArrowRight
+                        size={18}
+                        className="transition-transform group-hover:translate-x-1"
+                      />
+                    )}
+                  </button>
+
+                  <p className={`text-center text-[10px] ${muted}`}>
+                    <ShieldCheck
+                      size={13}
+                      className="mr-1 inline text-emerald-500"
+                    />
+                    Your information is safe and secure.
+                  </p>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* <section className="scroll-mt-24 mx-auto w-[min(1160px,calc(100%-40px))] pb-24">
         <div className="relative overflow-hidden rounded-[26px] border border-violet-300/30 bg-gradient-to-br from-[#211942] via-[#1b2545] to-[#102d43] px-6 py-16 text-center text-white sm:px-12">
           <motion.div
             animate={{ scale: [1, 1.25, 1], opacity: [0.25, 0.5, 0.25] }}
@@ -741,7 +1030,7 @@ export default function LandingPage() {
             </button>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <footer
         className={`border-t ${dark ? "border-white/10" : "border-slate-200"}`}
@@ -753,12 +1042,12 @@ export default function LandingPage() {
               className="flex items-center gap-2.5 text-2xl font-extrabold"
             >
               {" "}
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-sky-400 text-white">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-violet-500 to-sky-400 text-white">
                 <Bot size={22} />
               </span>
               Aiva<span className="text-violet-500">.</span>
             </a>
-            <p className={`mt-4 max-w-[220px] text-xs leading-6 ${muted}`}>
+            <p className={`mt-4 max-w-55 text-xs leading-6 ${muted}`}>
               {t("footerText")}
             </p>
           </div>
@@ -833,7 +1122,7 @@ export default function LandingPage() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 15, scale: 0.97 }}
               transition={{ type: "spring", stiffness: 300, damping: 26 }}
-              className={`relative w-full max-w-[440px] rounded-3xl border p-7 shadow-2xl sm:p-8 ${dark ? "border-white/10 bg-[#111626] text-white" : "border-slate-200 bg-white text-slate-900"}`}
+              className={`relative w-full max-w-110 rounded-3xl border p-7 shadow-2xl sm:p-8 ${dark ? "border-white/10 bg-[#111626] text-white" : "border-slate-200 bg-white text-slate-900"}`}
             >
               <button
                 onClick={() => setShowRoleModal(false)}
@@ -842,7 +1131,7 @@ export default function LandingPage() {
               >
                 <X size={18} />
               </button>
-              <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-sky-400 text-white shadow-lg shadow-violet-500/30">
+              <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-linear-to-br from-violet-500 to-sky-400 text-white shadow-lg shadow-violet-500/30">
                 <Bot size={26} />
               </div>
               <p className="text-center text-[10px] font-extrabold uppercase tracking-[2px] text-violet-500">
@@ -875,7 +1164,7 @@ export default function LandingPage() {
                   <button
                     key={role}
                     onClick={() => setSelectedRole(role)}
-                    className={`flex w-full items-center gap-3 rounded-2xl border p-4 text-left transition ${selectedRole === role ? "border-violet-500 bg-violet-500/10 ring-2 ring-violet-500/10" : dark ? "border-white/10 bg-white/[.03]" : "border-slate-200 bg-slate-50"}`}
+                    className={`flex w-full items-center gap-3 rounded-2xl border p-4 text-left transition ${selectedRole === role ? "border-violet-500 bg-violet-500/10 ring-2 ring-violet-500/10" : dark ? "border-white/10 bg-white/3" : "border-slate-200 bg-slate-50"}`}
                   >
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-500">
                       <Icon size={22} />
@@ -889,7 +1178,7 @@ export default function LandingPage() {
                       </small>
                     </span>
                     <span
-                      className={`grid h-[18px] w-[18px] place-items-center rounded-full border ${selectedRole === role ? "border-violet-500" : dark ? "border-slate-500" : "border-slate-400"}`}
+                      className={`grid h-4.5 w-4.5 place-items-center rounded-full border ${selectedRole === role ? "border-violet-500" : dark ? "border-slate-500" : "border-slate-400"}`}
                     >
                       {selectedRole === role && (
                         <i className="h-2 w-2 rounded-full bg-violet-500" />
@@ -900,7 +1189,7 @@ export default function LandingPage() {
               </div>
               <button
                 onClick={goLogin}
-                className="mt-6 flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-500 text-sm font-bold text-white shadow-lg shadow-violet-500/20"
+                className="mt-6 flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 text-sm font-bold text-white shadow-lg shadow-violet-500/20"
               >
                 {t("continue")} <ArrowRight size={18} />
               </button>

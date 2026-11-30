@@ -408,7 +408,7 @@ export default function LandingPage() {
 
       <section
         id="home"
-        className="scroll-mt-24 mx-auto grid min-h-152.5 w-[min(1160px,calc(100%-40px))] items-center gap-12 py-16 lg:grid-cols-2 lg:py-20"
+        className="scroll-mt-16 mx-auto grid min-h-152.5 w-[min(1160px,calc(100%-40px))] items-center gap-12 py-16 lg:grid-cols-2 lg:py-20"
       >
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -570,7 +570,7 @@ export default function LandingPage() {
       </section>
 
       <section
-        className={`scroll-mt-24 mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-1 border-y py-6 sm:grid-cols-3 ${dark ? "border-white/10" : "border-slate-200"}`}
+        className={`scroll-mt-16 mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-1 border-y py-6 sm:grid-cols-3 ${dark ? "border-white/10" : "border-slate-200"}`}
       >
         {[
           ["24/7", "Always-on assistance"],
@@ -601,7 +601,7 @@ export default function LandingPage() {
 
       <section
         id="features"
-        className="scroll-mt-24 mx-auto w-[min(1160px,calc(100%-40px))] py-24"
+        className="scroll-mt-16 mx-auto w-[min(1160px,calc(100%-40px))] py-24"
       >
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <span className="text-[10px] font-extrabold uppercase tracking-[2px] text-violet-500">
@@ -643,7 +643,7 @@ export default function LandingPage() {
 
       <section
         id="how-it-works"
-        className={`scroll-mt-24 border-y py-20 ${dark ? "border-white/10 bg-white/2" : "border-slate-200 bg-violet-50/50"}`}
+        className={`scroll-mt-16 border-y py-20 ${dark ? "border-white/10 bg-white/2" : "border-slate-200 bg-violet-50/50"}`}
       >
         <div className="mx-auto w-[min(1160px,calc(100%-40px))]">
           <div className="mb-12 text-center">
@@ -679,7 +679,7 @@ export default function LandingPage() {
 
       <section
         id="why-us"
-        className="scroll-mt-24 mx-auto w-[min(1160px,calc(100%-40px))] py-24"
+        className="scroll-mt-16 mx-auto w-[min(1160px,calc(100%-40px))] py-24"
       >
         <div
           className={`grid items-center gap-10 overflow-hidden rounded-[26px] border p-7 sm:p-12 lg:grid-cols-2 ${surface}`}
@@ -742,7 +742,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="become-client" className="scroll-mt-24">
+      <section id="become-client" className="scroll-mt-16">
         <div
           className={`relative overflow-hidden  border px-5 py-12 sm:px-10 sm:py-16 ${
             dark
@@ -997,7 +997,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* <section className="scroll-mt-24 mx-auto w-[min(1160px,calc(100%-40px))] pb-24">
+      {/* <section className="scroll-mt-16 mx-auto w-[min(1160px,calc(100%-40px))] pb-24">
         <div className="relative overflow-hidden rounded-[26px] border border-violet-300/30 bg-gradient-to-br from-[#211942] via-[#1b2545] to-[#102d43] px-6 py-16 text-center text-white sm:px-12">
           <motion.div
             animate={{ scale: [1, 1.25, 1], opacity: [0.25, 0.5, 0.25] }}

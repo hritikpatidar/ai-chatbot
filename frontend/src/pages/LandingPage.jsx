@@ -337,7 +337,7 @@ export default function LandingPage() {
                   {item.label}
 
                   <span
-                    className={`absolute -bottom-1 left-0 h-[2px] rounded-full bg-gradient-to-r from-violet-500 to-blue-500 transition-all duration-300 ${
+                    className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-linear-to-r from-violet-500 to-blue-500 transition-all duration-300 ${
                       isActive ? "w-full" : "w-0"
                     }`}
                   />

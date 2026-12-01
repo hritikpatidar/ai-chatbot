@@ -264,7 +264,7 @@ export default function ClientSidebar({ mobileOpen, setMobileOpen }) {
               text-gray-400
             "
           >
-            Management
+            {t("Management")}
           </p>
 
           <div className="space-y-1">

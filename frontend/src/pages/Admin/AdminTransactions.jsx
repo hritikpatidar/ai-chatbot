@@ -389,7 +389,7 @@ export default function AdminTransactions() {
         <div>
           <div className="flex items-center gap-2 text-xs font-medium text-blue-600 dark:text-blue-400">
             <CreditCard size={15} />
-            Stripe
+            {t("Stripe")}
           </div>
           <h1 className="mt-1 text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
             {t("Transactions")}
@@ -569,7 +569,7 @@ export default function AdminTransactions() {
               onClick={() => refetch()}
               className="text-sm font-semibold text-red-700 dark:text-red-400"
             >
-              Retry
+              {t("Retry")}
             </button>
           </div>
         )}
@@ -577,7 +577,7 @@ export default function AdminTransactions() {
         {isError && data && (
           <div className="mx-4 mt-4 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
             <AlertCircle size={15} />
-            Could not refresh the list. Showing the last loaded results.
+            {t("Could not refresh the list. Showing the last loaded results.")}
           </div>
         )}
 
@@ -660,7 +660,7 @@ export default function AdminTransactions() {
                             onClick={() => setSelectedTransaction(transaction)}
                             className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 transition hover:border-blue-300 hover:text-blue-600 dark:border-white/10 dark:text-gray-300 dark:hover:text-blue-400"
                           >
-                            View
+                            {t("View")}
                           </button>
                         </td>
                       </tr>
@@ -715,7 +715,7 @@ export default function AdminTransactions() {
                         onClick={() => setSelectedTransaction(transaction)}
                         className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium text-gray-700 dark:border-white/10 dark:text-gray-300"
                       >
-                        Details
+                        {t("Details")}
                       </button>
                     </div>
                   </article>
@@ -728,17 +728,17 @@ export default function AdminTransactions() {
                 <Receipt size={22} />
               </span>
               <p className="mt-3 text-sm font-semibold text-gray-900 dark:text-white">
-                No transactions found
+                {t("No transactions found")}
               </p>
               <p className="mt-1 max-w-sm text-xs text-gray-500 dark:text-gray-400">
-                Try changing the status, date range, or search terms.
+                {t("Try changing the status, date range, or search terms.")}
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
                 className="mt-3 text-xs font-semibold text-blue-600 dark:text-blue-400"
               >
-                Clear filters
+                {t("Clear filters")}
               </button>
             </div>
           )}

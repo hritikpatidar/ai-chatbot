@@ -59,11 +59,11 @@ export default function FAQTable({
         </div>
 
         <h3 className="text-base font-semibold text-gray-900 dark:text-white">
-          No FAQs found
+          {translate("No FAQs found")}
         </h3>
 
         <p className="mt-1 max-w-sm text-xs text-gray-500 dark:text-gray-400">
-          Add your first frequently asked question to help your customers.
+          {translate("Add your first frequently asked question to help your customers.")}
         </p>
       </div>
     );
@@ -92,23 +92,23 @@ export default function FAQTable({
               "
             >
               <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400">
-                Question
+                {translate("Question")}
               </th>
 
               <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400">
-                Answer
+                {translate("Answer")}
               </th>
 
               <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400">
-                Category
+                {translate("Category")}
               </th>
 
               <th className="px-5 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400">
-                Status
+                {translate("Status")}
               </th>
               {client?.active_plan && (
                 <th className="px-5 py-4 text-right text-xs font-semibold text-gray-500 dark:text-gray-400">
-                  Actions
+                  {translate("Actions")}
                 </th>
               )}
             </tr>

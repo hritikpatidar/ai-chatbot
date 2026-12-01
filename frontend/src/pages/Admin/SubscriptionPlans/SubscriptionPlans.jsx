@@ -24,8 +24,10 @@ import {
 import SubscriptionPlanForm from "../../../components/AdminComponent/SubscriptionPlans/SubscriptionPlanForm";
 import SubscriptionPlanStatus from "../../../components/AdminComponent/SubscriptionPlans/SubscriptionPlanStatus";
 import ConfirmModal from "../../../components/ClientComponent/ConfirmModal";
+import { useLanguage } from "../../../context/LanguageContext";
 
 const SubscriptionPlans = () => {
+  const { t } = useLanguage();
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [editingPlan, setEditingPlan] = useState(null);
@@ -299,7 +301,7 @@ const SubscriptionPlans = () => {
                   dark:text-indigo-400
                 "
               >
-                Billing
+                {t("Billing")}
               </span>
             </div>
 
@@ -313,7 +315,7 @@ const SubscriptionPlans = () => {
                 sm:text-3xl
               "
             >
-              Subscription Plans
+              {t("Subscription Plans")}
             </h1>
 
             <p
@@ -325,8 +327,9 @@ const SubscriptionPlans = () => {
                 dark:text-gray-400
               "
             >
-              Manage pricing, billing intervals and subscription features for
-              your clients.
+              {t(
+                "Manage pricing, billing intervals and subscription features for your clients.",
+              )}
             </p>
           </div>
 
@@ -362,7 +365,7 @@ const SubscriptionPlans = () => {
             "
           >
             <Plus size={18} />
-            Add Subscription Plan
+            {t("Add Subscription Plan")}
           </button>
         </div>
 
@@ -413,7 +416,7 @@ const SubscriptionPlans = () => {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search subscription plans..."
+                placeholder={t("Search subscription plans...")}
                 className="
                   h-11
                   w-full
@@ -484,7 +487,7 @@ const SubscriptionPlans = () => {
                 size={16}
                 className={isFetching ? "animate-spin" : ""}
               />
-              Refresh
+              {t("Refresh")}
             </button>
           </div>
         </div>
@@ -495,17 +498,17 @@ const SubscriptionPlans = () => {
 
         {!isLoading && !isError && (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <StatCard icon={Layers3} label="Total Plans" value={plans.length} />
+            <StatCard icon={Layers3}             label={t("Total Plans")} value={plans.length} />
 
             <StatCard
               icon={Check}
-              label="Active Plans"
+              label={t("Active Plans")}
               value={plans.filter((plan) => plan.status === "active").length}
             />
 
             <StatCard
               icon={CreditCard}
-              label="Currencies"
+              label={t("Currencies")}
               value={
                 new Set(plans.map((plan) => plan.currency?.toUpperCase())).size
               }
@@ -561,7 +564,7 @@ const SubscriptionPlans = () => {
                   dark:text-gray-400
                 "
               >
-                Loading subscription plans...
+                {t("Loading subscription plans...")}
               </p>
             </div>
           </div>
@@ -593,7 +596,7 @@ const SubscriptionPlans = () => {
                 dark:text-red-400
               "
             >
-              Failed to load subscription plans.
+              {t("Failed to load subscription plans.")}
             </p>
 
             <button
@@ -612,7 +615,7 @@ const SubscriptionPlans = () => {
                 hover:bg-red-700
               "
             >
-              Try Again
+              {t("Try Again")}
             </button>
           </div>
         )}
@@ -665,7 +668,7 @@ const SubscriptionPlans = () => {
                   dark:text-white
                 "
             >
-              No subscription plans found
+              {t("No subscription plans found")}
             </h3>
 
             <p
@@ -678,7 +681,7 @@ const SubscriptionPlans = () => {
                   dark:text-gray-400
                 "
             >
-              Create a subscription plan to start managing your billing options.
+              {t("Create a subscription plan to start managing your billing options.")}
             </p>
 
             <button
@@ -705,7 +708,7 @@ const SubscriptionPlans = () => {
                 "
             >
               <Plus size={16} />
-              Add Plan
+              {t("Add Plan")}
             </button>
           </div>
         )}
@@ -756,16 +759,17 @@ const SubscriptionPlans = () => {
 
       <ConfirmModal
         isOpen={Boolean(deletePlan)}
-        title="Delete Subscription Plan"
+        title={t("Delete Subscription Plan")}
         message={
           <>
-            Are you sure you want to delete <strong>{deletePlan?.name}</strong>?
+            {t("Are you sure you want to delete")}{" "}
+            <strong>{deletePlan?.name}</strong>?
             <br />
-            <span className="text-xs">This action cannot be undone.</span>
+            <span className="text-xs">{t("This action cannot be undone.")}</span>
           </>
         }
-        confirmText="Delete"
-        cancelText="Cancel"
+        confirmText={t("Delete")}
+        cancelText={t("Cancel")}
         loading={deleteMutation.isPending}
         onCancel={() => setDeletePlan(null)}
         onConfirm={handleDelete}
@@ -779,6 +783,7 @@ const SubscriptionPlans = () => {
 ========================================================= */
 
 const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
+  const { t } = useLanguage();
   const features = plan.features || [];
 
   return (
@@ -882,7 +887,7 @@ const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
                 dark:text-gray-400
               "
             >
-              {plan.description || "No description available."}
+              {plan.description || t("No description available.")}
             </p>
           </div>
 
@@ -923,7 +928,7 @@ const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
                   dark:text-gray-500
                 "
               >
-                Subscription price
+                {t("Subscription price")}
               </p>
 
               <div
@@ -955,7 +960,7 @@ const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
                     dark:text-gray-500
                   "
                 >
-                  / {plan.interval}
+                  / {t(plan.interval)}
                 </span>
               </div>
             </div>
@@ -1006,7 +1011,7 @@ const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
                 dark:text-gray-500
               "
             >
-              Features
+              {t("Features")}
             </span>
 
             <span
@@ -1023,7 +1028,8 @@ const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
                 dark:text-indigo-400
               "
             >
-              {features.length} {features.length === 1 ? "feature" : "features"}
+              {features.length}{" "}
+              {t(features.length === 1 ? "feature" : "features")}
             </span>
           </div>
 
@@ -1086,7 +1092,7 @@ const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
                         dark:text-indigo-400
                       "
                     >
-                      +{features.length - 4} more
+                      +{features.length - 4} {t("more")}
                     </p>
                   )}
                 </>
@@ -1098,7 +1104,7 @@ const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
                     dark:text-gray-500
                   "
                 >
-                  No features configured.
+                  {t("No features configured.")}
                 </p>
               )}
             </div>
@@ -1140,7 +1146,7 @@ const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
             "
             title={plan.stripePriceId}
           >
-            {plan.stripePriceId || "Stripe price not configured"}
+            {plan.stripePriceId || t("Stripe price not configured")}
           </span>
         </div>
 
@@ -1166,7 +1172,7 @@ const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
           <button
             type="button"
             onClick={onDelete}
-            title="Delete"
+            title={t("Delete")}
             className="
               inline-flex
               h-10
@@ -1206,6 +1212,8 @@ const PlanCard = ({ plan, onView, onEdit, onDelete }) => {
 ========================================================= */
 
 const CardAction = ({ icon: Icon, label, primary = false, onClick }) => {
+  const { t } = useLanguage();
+
   return (
     <button
       type="button"
@@ -1253,7 +1261,7 @@ const CardAction = ({ icon: Icon, label, primary = false, onClick }) => {
     >
       <Icon size={15} />
 
-      {label}
+      {t(label)}
     </button>
   );
 };
@@ -1263,6 +1271,8 @@ const CardAction = ({ icon: Icon, label, primary = false, onClick }) => {
 ========================================================= */
 
 const StatCard = ({ icon: Icon, label, value, className = "" }) => {
+  const { t } = useLanguage();
+
   return (
     <div
       className={`
@@ -1308,7 +1318,7 @@ const StatCard = ({ icon: Icon, label, value, className = "" }) => {
               dark:text-gray-500
             "
           >
-            {label}
+            {t(label)}
           </p>
 
           <p
@@ -1333,6 +1343,8 @@ const StatCard = ({ icon: Icon, label, value, className = "" }) => {
 ========================================================= */
 
 const PlanDetailsModal = ({ plan, onClose }) => {
+  const { t } = useLanguage();
+
   return (
     <div
       className="
@@ -1433,7 +1445,7 @@ const PlanDetailsModal = ({ plan, onClose }) => {
                     dark:text-gray-400
                   "
                 >
-                  {plan.description || "No description"}
+                  {plan.description || t("No description")}
                 </p>
               </div>
             </div>
@@ -1494,7 +1506,7 @@ const PlanDetailsModal = ({ plan, onClose }) => {
                 dark:text-gray-500
               "
             >
-              Subscription Price
+              {t("Subscription Price")}
             </p>
 
             <div
@@ -1525,7 +1537,7 @@ const PlanDetailsModal = ({ plan, onClose }) => {
                   dark:text-gray-500
                 "
               >
-                / {plan.interval}
+                / {t(plan.interval)}
               </span>
             </div>
           </div>
@@ -1540,7 +1552,11 @@ const PlanDetailsModal = ({ plan, onClose }) => {
               sm:grid-cols-3
             "
           >
-            <Info icon={CalendarDays} label="Interval" value={plan.interval} />
+            <Info
+              icon={CalendarDays}
+              label="Interval"
+              value={t(plan.interval)}
+            />
 
             <Info icon={Layers3} label="Sort Order" value={plan.sortOrder} />
 
@@ -1569,7 +1585,7 @@ const PlanDetailsModal = ({ plan, onClose }) => {
                   dark:text-white
                 "
               >
-                Plan Features
+                {t("Features")}
               </h3>
 
               <span
@@ -1579,7 +1595,7 @@ const PlanDetailsModal = ({ plan, onClose }) => {
                   dark:text-gray-500
                 "
               >
-                {plan.features?.length || 0} total
+                {plan.features?.length || 0} {t("total")}
               </span>
             </div>
 
@@ -1643,7 +1659,7 @@ const PlanDetailsModal = ({ plan, onClose }) => {
                     dark:text-gray-500
                   "
                 >
-                  No features configured.
+                  {t("No features configured.")}
                 </p>
               )}
             </div>
@@ -1678,7 +1694,7 @@ const PlanDetailsModal = ({ plan, onClose }) => {
                   dark:text-white
                 "
               >
-                Stripe Configuration
+                {t("Stripe Configuration")}
               </h3>
             </div>
 
@@ -1715,7 +1731,7 @@ const PlanDetailsModal = ({ plan, onClose }) => {
               dark:hover:bg-white/4
             "
           >
-            Close
+            {t("Close")}
           </button>
         </div>
       </div>
@@ -1728,6 +1744,7 @@ const PlanDetailsModal = ({ plan, onClose }) => {
 ========================================================= */
 
 const Info = ({ icon: Icon, label, value }) => {
+  const { t } = useLanguage();
   return (
     <div className="min-w-0">
       <div className="flex items-center gap-1.5">
@@ -1749,7 +1766,7 @@ const Info = ({ icon: Icon, label, value }) => {
             dark:text-gray-500
           "
         >
-          {label}
+          {t(label)}
         </p>
       </div>
 

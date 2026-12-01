@@ -81,7 +81,7 @@ const EmptyState = ({ message }) => (
 
 // Platform Growth Tooltip
 
-const GrowthTooltip = ({ active, payload, label }) => {
+const GrowthTooltip = ({ active, payload, label, translate }) => {
   if (!active || !payload?.length) return null;
 
   return (
@@ -102,7 +102,7 @@ const GrowthTooltip = ({ active, payload, label }) => {
             />
 
             <span className="text-xs text-gray-500 dark:text-gray-400">
-              {item.name}
+              {translate(item.name)}
             </span>
           </div>
 
@@ -264,13 +264,13 @@ export default function AdminAnalytics() {
 
   const clientStatusData = [
     {
-      name: "Active",
+      name: translate("Active"),
       value: activeClients,
       percentage: activePercentage,
       color: CLIENT_COLORS.active,
     },
     {
-      name: "Inactive",
+      name: translate("Inactive"),
       value: inactiveClients,
       percentage: inactivePercentage,
       color: CLIENT_COLORS.inactive,
@@ -291,13 +291,15 @@ export default function AdminAnalytics() {
         <AlertCircle size={35} className="text-red-500" />
 
         <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          Failed to load analytics
+          {translate("Failed to load analytics")}
         </p>
 
         <p className="max-w-md text-center text-xs text-gray-400">
-          {error?.response?.data?.message ||
-            error?.message ||
-            "Something went wrong."}
+          {translate(
+            error?.response?.data?.message ||
+              error?.message ||
+              "Something went wrong.",
+          )}
         </p>
 
         <button
@@ -305,7 +307,7 @@ export default function AdminAnalytics() {
           onClick={() => refetch()}
           className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
         >
-          Try Again
+          {translate("Try Again")}
         </button>
       </div>
     );
@@ -320,11 +322,11 @@ export default function AdminAnalytics() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
-            Analytics
+            {translate("Analytics")}
           </h1>
 
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Monitor your chatbot platform performance and growth.
+            {translate("Monitor your chatbot platform performance and growth.")}
           </p>
         </div>
 
@@ -339,18 +341,18 @@ export default function AdminAnalytics() {
               options={[
                 {
                   value: "7",
-                  label: "Last 7 days",
+                  label: translate("Last 7 days"),
                 },
                 {
                   value: "30",
-                  label: "Last 30 days",
+                  label: translate("Last 30 days"),
                 },
                 {
                   value: "90",
-                  label: "Last 90 days",
+                  label: translate("Last 90 days"),
                 },
               ]}
-              placeholder="Select status"
+              placeholder={translate("Select status")}
               // error={errors.accountStatus?.message}
               required
               icon={true}
@@ -386,7 +388,7 @@ export default function AdminAnalytics() {
                     "
           >
             <RefreshCw size={16} className={isFetching ? "animate-spin" : ""} />
-            Refresh
+            {translate("Refresh")}
           </button>
         </div>
       </div>
@@ -395,7 +397,9 @@ export default function AdminAnalytics() {
 
       {isError && analytics && (
         <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
-          Could not refresh analytics. Showing the previously loaded data.
+          {translate(
+            "Could not refresh analytics. Showing the previously loaded data.",
+          )}
         </div>
       )}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -421,7 +425,7 @@ export default function AdminAnalytics() {
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {item.title}
+                    {translate(item.title)}
                   </p>
 
                   <h3 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white">
@@ -461,7 +465,9 @@ export default function AdminAnalytics() {
                   {formatPercentage(item.change)}
                 </span>
 
-                <span className="text-xs text-gray-400">vs last month</span>
+                <span className="text-xs text-gray-400">
+                  {translate("vs last month")}
+                </span>
               </div>
             </div>
           );
@@ -486,11 +492,11 @@ export default function AdminAnalytics() {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-semibold text-gray-900 dark:text-white">
-                Platform Growth
+                {translate("Platform Growth")}
               </h2>
 
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                Monthly client and conversation growth
+                {translate("Monthly client and conversation growth")}
               </p>
             </div>
 
@@ -501,7 +507,7 @@ export default function AdminAnalytics() {
                 <span className="h-2.5 w-2.5 rounded-sm bg-blue-500" />
 
                 <span className="text-xs text-gray-500 dark:text-gray-400">
-                  Clients
+                  {translate("Clients")}
                 </span>
               </div>
 
@@ -509,7 +515,7 @@ export default function AdminAnalytics() {
                 <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
 
                 <span className="text-xs text-gray-500 dark:text-gray-400">
-                  Conversations
+                  {translate("Conversations")}
                 </span>
               </div>
             </div>
@@ -518,7 +524,9 @@ export default function AdminAnalytics() {
           {/* Chart */}
 
           {monthlyData.length === 0 ? (
-            <EmptyState message="No platform growth data available." />
+            <EmptyState
+              message={translate("No platform growth data available.")}
+            />
           ) : (
             <div className="h-75 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -581,7 +589,7 @@ export default function AdminAnalytics() {
                   />
 
                   <Tooltip
-                    content={<GrowthTooltip />}
+                    content={<GrowthTooltip translate={translate} />}
                     cursor={{
                       fill: "currentColor",
                       opacity: 0.04,
@@ -593,7 +601,7 @@ export default function AdminAnalytics() {
                   <Bar
                     yAxisId="clients"
                     dataKey="clients"
-                    name="Clients"
+                    name={translate("Clients")}
                     fill="#3b82f6"
                     radius={[5, 5, 0, 0]}
                     maxBarSize={22}
@@ -605,7 +613,7 @@ export default function AdminAnalytics() {
                   <Bar
                     yAxisId="conversations"
                     dataKey="conversations"
-                    name="Conversations"
+                    name={translate("Conversations")}
                     fill="#10b981"
                     radius={[5, 5, 0, 0]}
                     maxBarSize={22}
@@ -632,16 +640,16 @@ export default function AdminAnalytics() {
 
           <div className="mb-3">
             <h2 className="text-base font-semibold text-gray-900 dark:text-white">
-              Client Status
+              {translate("Client Status")}
             </h2>
 
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              Current client distribution
+              {translate("Current client distribution")}
             </p>
           </div>
 
           {totalClients === 0 ? (
-            <EmptyState message="No clients available." />
+            <EmptyState message={translate("No clients available.")} />
           ) : (
             <>
               {/* Donut Chart */}
@@ -684,7 +692,7 @@ export default function AdminAnalytics() {
                   </span>
 
                   <span className="mt-1 text-xs text-gray-400">
-                    Total Clients
+                    {translate("Total Clients")}
                   </span>
                 </div>
               </div>
@@ -700,11 +708,11 @@ export default function AdminAnalytics() {
 
                     <div>
                       <p className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                        Active
+                        {translate("Active")}
                       </p>
 
                       <p className="text-[11px] text-gray-400">
-                        {activePercentage}% of total
+                        {activePercentage}% {translate("of total")}
                       </p>
                     </div>
                   </div>
@@ -722,11 +730,11 @@ export default function AdminAnalytics() {
 
                     <div>
                       <p className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                        Inactive
+                        {translate("Inactive")}
                       </p>
 
                       <p className="text-[11px] text-gray-400">
-                        {inactivePercentage}% of total
+                        {inactivePercentage}% {translate("of total")}
                       </p>
                     </div>
                   </div>
@@ -756,11 +764,11 @@ export default function AdminAnalytics() {
         <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 dark:border-white/10">
           <div>
             <h2 className="text-base font-semibold text-gray-900 dark:text-white">
-              Top Clients
+              {translate("Top Clients")}
             </h2>
 
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              Clients with highest chatbot activity
+              {translate("Clients with highest chatbot activity")}
             </p>
           </div>
 
@@ -768,7 +776,7 @@ export default function AdminAnalytics() {
             type="button"
             className="text-xs font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400"
           >
-            View All
+            {translate("View All")}
           </button>
         </div>
 
@@ -779,19 +787,19 @@ export default function AdminAnalytics() {
             <thead>
               <tr className="border-b border-gray-100 dark:border-white/10">
                 <th className="px-5 py-3 text-xs font-medium text-gray-500 dark:text-gray-400">
-                  Client
+                  {translate("Client")}
                 </th>
 
                 <th className="px-5 py-3 text-xs font-medium text-gray-500 dark:text-gray-400">
-                  Conversations
+                  {translate("Conversations")}
                 </th>
 
                 <th className="px-5 py-3 text-xs font-medium text-gray-500 dark:text-gray-400">
-                  Messages
+                  {translate("Messages")}
                 </th>
 
                 <th className="px-5 py-3 text-xs font-medium text-gray-500 dark:text-gray-400">
-                  Status
+                  {translate("Status")}
                 </th>
               </tr>
             </thead>
@@ -830,7 +838,7 @@ export default function AdminAnalytics() {
                           : "bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400"
                       }`}
                     >
-                      {client.status === "active" ? "Active" : "Inactive"}
+                      {translate(client.status === "active" ? "Active" : "Inactive")}
                     </span>
                   </td>
                 </tr>
@@ -862,13 +870,15 @@ export default function AdminAnalytics() {
                       : "bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400"
                   }`}
                 >
-                  {client.status}
+                  {translate(client.status)}
                 </span>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="rounded-lg bg-gray-50 p-3 dark:bg-white/5">
-                  <p className="text-[10px] text-gray-400">Conversations</p>
+                  <p className="text-[10px] text-gray-400">
+                    {translate("Conversations")}
+                  </p>
 
                   <p className="mt-1 text-sm font-semibold text-gray-900 dark:text-white">
                     {client.conversations}
@@ -876,7 +886,9 @@ export default function AdminAnalytics() {
                 </div>
 
                 <div className="rounded-lg bg-gray-50 p-3 dark:bg-white/5">
-                  <p className="text-[10px] text-gray-400">Messages</p>
+                  <p className="text-[10px] text-gray-400">
+                    {translate("Messages")}
+                  </p>
 
                   <p className="mt-1 text-sm font-semibold text-gray-900 dark:text-white">
                     {client.messages}

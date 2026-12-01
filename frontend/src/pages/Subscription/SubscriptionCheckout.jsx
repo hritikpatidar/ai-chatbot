@@ -227,7 +227,7 @@ const SubscriptionCheckout = () => {
 
       throw new Error(
         t("Payment could not be completed. Status: {status}", {
-          status: paymentIntent?.status || "unknown",
+          status: t(paymentIntent?.status || "unknown"),
         }),
       );
     } catch (error) {

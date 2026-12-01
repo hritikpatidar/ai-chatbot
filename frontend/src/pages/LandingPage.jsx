@@ -29,10 +29,51 @@ import LanguageSwitcher from "../components/common/LanguageSwitcher";
 
 const content = {
   en: {
+    home: "Home",
     features: "Features",
     how: "How it works",
     why: "Why us",
     login: "Log in",
+    becomeClient: "Become a Client",
+    toggleTheme: "Toggle theme",
+    toggleMenu: "Toggle menu",
+    aiChatbot: "AI Chatbot",
+    today: "TODAY",
+    aiPowered: "AI powered",
+    alwaysAvailable: "Always available",
+    alwaysOnAssistance: "Always-on assistance",
+    fast: "Fast",
+    helpfulAnswers: "Helpful answers in moments",
+    secure: "Secure",
+    designedWithTrust: "Designed with trust in mind",
+    smartReplies: "Smart replies",
+    humanConnection: "Human connection",
+    lessBusywork: "Less busywork",
+    becomeOurClient: "Become Our Client",
+    buildYourOwn: "Build Your Own",
+    forYourBusiness: "For Your Business",
+    leadIntro:
+      "Ready to make your business smarter with AI? Share your requirements with us and let's create a powerful, customized chatbot that transforms the way you connect with your customers.",
+    letsGetStarted: "Let's Get Started",
+    leadFormIntro: "Fill in your details and our team will get in touch with you.",
+    requestSubmitted: "Request Submitted!",
+    leadThankYou: "Thank you for your interest. Our team will contact you soon.",
+    submitAnotherRequest: "Submit Another Request →",
+    fullName: "Full Name",
+    enterFullName: "Enter your full name",
+    emailAddress: "Email Address",
+    mobileNumber: "Mobile Number",
+    enterMobile: "Enter 10 digit mobile number",
+    businessRequirements: "Business / Requirements",
+    describeBusiness: "Tell us about your business and what type of AI chatbot you want...",
+    submitting: "Submitting...",
+    getMyChatbot: "Get My AI Chatbot",
+    informationSafe: "Your information is safe and secure.",
+    allRightsReserved: "All rights reserved.",
+    madeForBetterConversations: "Made for better conversations",
+    close: "Close",
+    welcomeToAiva: "WELCOME TO AIVA",
+    enquiryFailed: "Something went wrong. Please try again.",
     badge: "Meet your smarter AI assistant",
     h1: "Conversations that",
     h2: "move your business",
@@ -97,10 +138,51 @@ const content = {
     language: "Language",
   },
   hi: {
+    home: "होम",
     features: "विशेषताएँ",
     how: "कैसे काम करता है",
     why: "हम क्यों",
     login: "लॉग इन",
+    becomeClient: "क्लाइंट बनें",
+    toggleTheme: "थीम बदलें",
+    toggleMenu: "मेनू बदलें",
+    aiChatbot: "AI चैटबॉट",
+    today: "आज",
+    aiPowered: "AI द्वारा संचालित",
+    alwaysAvailable: "हमेशा उपलब्ध",
+    alwaysOnAssistance: "24/7 सहायता",
+    fast: "तेज़",
+    helpfulAnswers: "कुछ ही पलों में उपयोगी जवाब",
+    secure: "सुरक्षित",
+    designedWithTrust: "भरोसे को ध्यान में रखकर बनाया गया",
+    smartReplies: "स्मार्ट जवाब",
+    humanConnection: "इंसानी जुड़ाव",
+    lessBusywork: "कम दोहराव वाला काम",
+    becomeOurClient: "हमारे क्लाइंट बनें",
+    buildYourOwn: "अपना बनाएँ",
+    forYourBusiness: "अपने व्यवसाय के लिए",
+    leadIntro:
+      "AI के साथ अपने व्यवसाय को बेहतर बनाने के लिए अपनी ज़रूरतें साझा करें। हम आपके ग्राहकों से जुड़ने के तरीके को बेहतर बनाने वाला कस्टम चैटबॉट बनाएँगे।",
+    letsGetStarted: "शुरू करें",
+    leadFormIntro: "अपना विवरण भरें, हमारी टीम आपसे संपर्क करेगी।",
+    requestSubmitted: "अनुरोध भेज दिया गया!",
+    leadThankYou: "रुचि दिखाने के लिए धन्यवाद। हमारी टीम जल्द ही आपसे संपर्क करेगी।",
+    submitAnotherRequest: "एक और अनुरोध भेजें →",
+    fullName: "पूरा नाम",
+    enterFullName: "अपना पूरा नाम दर्ज करें",
+    emailAddress: "ईमेल पता",
+    mobileNumber: "मोबाइल नंबर",
+    enterMobile: "10 अंकों का मोबाइल नंबर दर्ज करें",
+    businessRequirements: "व्यवसाय / ज़रूरतें",
+    describeBusiness: "अपने व्यवसाय और इच्छित AI चैटबॉट के बारे में बताएँ...",
+    submitting: "भेजा जा रहा है...",
+    getMyChatbot: "मेरा AI चैटबॉट पाएँ",
+    informationSafe: "आपकी जानकारी सुरक्षित है।",
+    allRightsReserved: "सर्वाधिकार सुरक्षित।",
+    madeForBetterConversations: "बेहतर बातचीत के लिए बनाया गया",
+    close: "बंद करें",
+    welcomeToAiva: "AIVA में आपका स्वागत है",
+    enquiryFailed: "कुछ गलत हो गया। कृपया फिर से प्रयास करें।",
     badge: "आपका स्मार्ट AI असिस्टेंट",
     h1: "ऐसी बातचीत जो",
     h2: "आपके बिज़नेस को",
@@ -241,7 +323,7 @@ export default function LandingPage() {
       });
     } catch (error) {
       console.error("Enquiry error:", error);
-      alert("Something went wrong. Please try again.");
+      alert(t("enquiryFailed"));
     } finally {
       setLeadLoading(false);
     }
@@ -288,7 +370,7 @@ export default function LandingPage() {
     { label: t("features"), href: "#features" },
     { label: t("how"), href: "#how-it-works" },
     { label: t("why"), href: "#why-us" },
-    { label: "Become a Client", href: "#become-client" },
+    { label: t("becomeClient"), href: "#become-client" },
   ];
 
   const surface = dark
@@ -354,7 +436,7 @@ export default function LandingPage() {
           </div>
           <button
             onClick={toggleTheme}
-            aria-label="Toggle theme"
+            aria-label={t("toggleTheme")}
             className={`grid h-10 w-10 place-items-center rounded-xl border transition hover:-translate-y-0.5 hover:border-violet-400 ${surface}`}
           >
             {dark ? <Sun size={18} /> : <Moon size={18} />}
@@ -367,7 +449,7 @@ export default function LandingPage() {
           </button>
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={t("toggleMenu")}
             className={`grid h-10 w-10 place-items-center rounded-xl border md:hidden ${surface}`}
           >
             {menuOpen ? <X size={19} /> : <Menu size={19} />}
@@ -498,7 +580,7 @@ export default function LandingPage() {
             </div>
             <div className="min-h-68.75 space-y-4 p-5">
               <p className={`text-center text-[8px] tracking-[2px] ${muted}`}>
-                TODAY
+                {t("today")}
               </p>
               <div className="flex items-start gap-2">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-linear-to-br from-violet-500 to-sky-400 text-white">
@@ -548,15 +630,14 @@ export default function LandingPage() {
             transition={{ duration: 4, repeat: Infinity }}
             className={`absolute right-0 top-12 z-20 flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[10px] font-bold shadow-xl ${surface}`}
           >
-            <Sparkles size={15} className="text-violet-500" /> AI powered
+            <Sparkles size={15} className="text-violet-500" /> {t("aiPowered")}
           </motion.div>
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 5, repeat: Infinity }}
             className={`absolute bottom-12 left-0 z-20 flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[10px] font-bold shadow-xl ${surface}`}
           >
-            <span className="h-2 w-2 rounded-full bg-emerald-400" /> Always
-            available
+            <span className="h-2 w-2 rounded-full bg-emerald-400" /> {t("alwaysAvailable")}
           </motion.div>
           <Sparkles
             className="absolute left-5 top-24 text-violet-400"
@@ -573,18 +654,18 @@ export default function LandingPage() {
         className={`scroll-mt-16 mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-1 border-y py-6 sm:grid-cols-3 ${dark ? "border-white/10" : "border-slate-200"}`}
       >
         {[
-          ["24/7", "Always-on assistance"],
+          ["24/7", t("alwaysOnAssistance")],
           [
             <>
-              <Zap size={20} /> Fast
+              <Zap size={20} /> {t("fast")}
             </>,
-            "Helpful answers in moments",
+            t("helpfulAnswers"),
           ],
           [
             <>
-              <ShieldCheck size={20} /> Secure
+              <ShieldCheck size={20} /> {t("secure")}
             </>,
-            "Designed with trust in mind",
+            t("designedWithTrust"),
           ],
         ].map(([value, label], i) => (
           <div
@@ -726,17 +807,17 @@ export default function LandingPage() {
             <span
               className={`absolute right-0 top-7 flex items-center gap-2 rounded-xl border px-3 py-2 text-[10px] font-bold shadow-xl ${surface}`}
             >
-              <Sparkles size={15} className="text-violet-500" /> Smart replies
+              <Sparkles size={15} className="text-violet-500" /> {t("smartReplies")}
             </span>
             <span
               className={`absolute bottom-6 left-0 flex items-center gap-2 rounded-xl border px-3 py-2 text-[10px] font-bold shadow-xl ${surface}`}
             >
-              <Users size={15} className="text-sky-500" /> Human connection
+              <Users size={15} className="text-sky-500" /> {t("humanConnection")}
             </span>
             <span
               className={`absolute bottom-16 right-0 flex items-center gap-2 rounded-xl border px-3 py-2 text-[10px] font-bold shadow-xl ${surface}`}
             >
-              <Zap size={15} className="text-amber-500" /> Less busywork
+              <Zap size={15} className="text-amber-500" /> {t("lessBusywork")}
             </span>
           </div>
         </div>
@@ -759,7 +840,7 @@ export default function LandingPage() {
             <div className="mb-10 text-center">
               <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[2px] text-violet-500">
                 <Sparkles size={14} />
-                Become Our Client
+                {t("becomeOurClient")}
               </span>
 
               <h2
@@ -767,11 +848,11 @@ export default function LandingPage() {
                   dark ? "text-white" : "text-slate-900"
                 }`}
               >
-                Build Your Own{" "}
+                {t("buildYourOwn")}{" "}
                 <span className="bg-linear-to-r from-violet-500 via-indigo-500 to-sky-400 bg-clip-text text-transparent">
-                  AI Chatbot
+                  {t("aiChatbot")}
                 </span>
-                <br className="hidden sm:block" /> For Your Business
+                <br className="hidden sm:block" /> {t("forYourBusiness")}
               </h2>
 
               <p
@@ -779,9 +860,7 @@ export default function LandingPage() {
                   dark ? "text-slate-400" : "text-slate-600"
                 }`}
               >
-                Ready to make your business smarter with AI? Share your
-                requirements with us and let's create a powerful, customized
-                chatbot that transforms the way you connect with your customers.
+                {t("leadIntro")}
               </p>
             </div>
 
@@ -802,10 +881,10 @@ export default function LandingPage() {
                     dark ? "text-white" : "text-slate-900"
                   }`}
                 >
-                  Let's Get Started
+                  {t("letsGetStarted")}
                 </h3>
                 <p className={`mt-2 text-xs sm:text-sm ${muted}`}>
-                  Fill in your details and our team will get in touch with you.
+                  {t("leadFormIntro")}
                 </p>
               </div>
 
@@ -815,10 +894,10 @@ export default function LandingPage() {
                     <Check size={36} className="text-emerald-500" />
                   </div>
 
-                  <h3 className="mt-5 text-xl font-bold">Request Submitted!</h3>
+                  <h3 className="mt-5 text-xl font-bold">{t("requestSubmitted")}</h3>
 
                   <p className={`mt-2 text-sm ${muted}`}>
-                    Thank you for your interest. Our team will contact you soon.
+                    {t("leadThankYou")}
                   </p>
 
                   <button
@@ -826,7 +905,7 @@ export default function LandingPage() {
                     onClick={() => setLeadSuccess(false)}
                     className="mt-5 text-sm font-bold text-violet-500 transition hover:text-blue-500"
                   >
-                    Submit Another Request →
+                    {t("submitAnotherRequest")}
                   </button>
                 </div>
               ) : (
@@ -839,14 +918,14 @@ export default function LandingPage() {
                           dark ? "text-slate-300" : "text-slate-700"
                         }`}
                       >
-                        Full Name <span className="text-violet-500">*</span>
+                        {t("fullName")} <span className="text-violet-500">*</span>
                       </label>
 
                       <input
                         type="text"
                         required
                         minLength={2}
-                        placeholder="Enter your full name"
+                        placeholder={t("enterFullName")}
                         value={leadForm.name}
                         onChange={(e) =>
                           setLeadForm({ ...leadForm, name: e.target.value })
@@ -865,7 +944,7 @@ export default function LandingPage() {
                           dark ? "text-slate-300" : "text-slate-700"
                         }`}
                       >
-                        Email Address <span className="text-violet-500">*</span>
+                        {t("emailAddress")} <span className="text-violet-500">*</span>
                       </label>
 
                       <input
@@ -892,7 +971,7 @@ export default function LandingPage() {
                         dark ? "text-slate-300" : "text-slate-700"
                       }`}
                     >
-                      Mobile Number <span className="text-violet-500">*</span>
+                      {t("mobileNumber")} <span className="text-violet-500">*</span>
                     </label>
 
                     <div
@@ -918,7 +997,7 @@ export default function LandingPage() {
                         inputMode="numeric"
                         pattern="[0-9]{10}"
                         maxLength={10}
-                        placeholder="Enter 10 digit mobile number"
+                        placeholder={t("enterMobile")}
                         value={leadForm.mobile}
                         onChange={(e) =>
                           setLeadForm({
@@ -944,7 +1023,7 @@ export default function LandingPage() {
                         dark ? "text-slate-300" : "text-slate-700"
                       }`}
                     >
-                      Business / Requirements{" "}
+                      {t("businessRequirements")}{" "}
                       <span className="text-violet-500">*</span>
                     </label>
 
@@ -952,7 +1031,7 @@ export default function LandingPage() {
                       required
                       minLength={10}
                       rows={5}
-                      placeholder="Tell us about your business and what type of AI chatbot you want..."
+                      placeholder={t("describeBusiness")}
                       value={leadForm.description}
                       onChange={(e) =>
                         setLeadForm({
@@ -974,7 +1053,7 @@ export default function LandingPage() {
                     disabled={leadLoading}
                     className="group flex h-13 w-full items-center justify-center gap-3 rounded-xl bg-linear-to-r from-violet-600 via-indigo-600 to-blue-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-500/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-500/30 disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    {leadLoading ? "Submitting..." : "Get My AI Chatbot"}
+                    {leadLoading ? t("submitting") : t("getMyChatbot")}
                     {!leadLoading && (
                       <ArrowRight
                         size={18}
@@ -988,7 +1067,7 @@ export default function LandingPage() {
                       size={13}
                       className="mr-1 inline text-emerald-500"
                     />
-                    Your information is safe and secure.
+                    {t("informationSafe")}
                   </p>
                 </form>
               )}
@@ -1094,10 +1173,10 @@ export default function LandingPage() {
           className={`mx-auto flex w-[min(1160px,calc(100%-40px))] flex-col gap-3 border-t py-5 text-[10px] sm:flex-row sm:items-center sm:justify-between ${dark ? "border-white/10 text-slate-500" : "border-slate-200 text-slate-500"}`}
         >
           <span>
-            © {new Date().getFullYear()} Aiva AI. All rights reserved.
+            © {new Date().getFullYear()} Aiva AI. {t("allRightsReserved")}
           </span>
           <span className="flex items-center gap-2">
-            Made for better conversations{" "}
+            {t("madeForBetterConversations")}{" "}
             <Sparkles size={13} className="text-violet-500" />
           </span>
         </div>
@@ -1126,7 +1205,7 @@ export default function LandingPage() {
             >
               <button
                 onClick={() => setShowRoleModal(false)}
-                aria-label="Close"
+                aria-label={t("close")}
                 className={`absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-xl border ${dark ? "border-white/10 text-slate-400" : "border-slate-200 text-slate-500"}`}
               >
                 <X size={18} />
@@ -1135,7 +1214,7 @@ export default function LandingPage() {
                 <Bot size={26} />
               </div>
               <p className="text-center text-[10px] font-extrabold uppercase tracking-[2px] text-violet-500">
-                WELCOME TO AIVA
+                {t("welcomeToAiva")}
               </p>
               <h2
                 id="role-modal-title"

@@ -4,6 +4,10 @@ import { translateShared } from "../../context/translations/sharedComponents";
 
 export default function StatusBadge({ status = "", priority = "" }) {
   const { t, language } = useLanguage();
+  const statusKey = String(status || priority)
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_");
 
   const STATUS_CONFIG = {
     open: {
@@ -59,8 +63,12 @@ export default function StatusBadge({ status = "", priority = "" }) {
         "bg-orange-50 text-orange-700 dark:bg-orange-500/10 dark:text-orange-400",
     },
   };
-  const config = STATUS_CONFIG[status || priority] || STATUS_CONFIG.open;
-  const showAlert = priority === "high";
+  const config = STATUS_CONFIG[statusKey] || {
+    label: status || priority || "Open",
+    className:
+      "bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-400",
+  };
+  const showAlert = statusKey === "high";
   return (
     <span
       className={`

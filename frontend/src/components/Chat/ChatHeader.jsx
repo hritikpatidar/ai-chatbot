@@ -115,7 +115,9 @@ const ChatHeader = () => {
             "
         >
           <span className="truncate">
-            {isClientChatbot ? clientConfig?.chatbot?.name : "SI Assistant"}
+            {isClientChatbot
+              ? clientConfig?.chatbot?.name
+              : t("SI Assistant")}
           </span>
 
           <ChevronDown
@@ -498,7 +500,7 @@ const ChatHeader = () => {
                   </span>
 
                   <span className="flex-1">
-                    Logout
+                    {t("Logout")}
                   </span>
                 </button>
               </div>

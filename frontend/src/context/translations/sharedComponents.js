@@ -11,6 +11,11 @@ const sharedComponents = {
   "Add Metadata": "मेटाडेटा जोड़ें",
   "Add New Client": "नया क्लाइंट जोड़ें",
   "Add Product": "प्रोडक्ट जोड़ें",
+  "Add questions that customers can quickly ask.":
+    "वे सवाल जोड़ें जिन्हें ग्राहक जल्दी पूछ सकें।",
+  "No predefined questions": "कोई पहले से तय सवाल नहीं",
+  "Changes will immediately update your business chatbot configuration.":
+    "बदलाव आपके व्यवसाय के चैटबॉट कॉन्फ़िगरेशन को तुरंत अपडेट करेंगे।",
   "Add a new card": "नया कार्ड जोड़ें",
   "Add a new product to your catalog": "अपने कैटलॉग में नया प्रोडक्ट जोड़ें",
   "Add a payment method to make future subscription payments easier.":

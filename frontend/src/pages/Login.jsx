@@ -804,7 +804,7 @@ export default function Login() {
                   dark:hover:text-blue-300
                 "
                   >
-                    Sign Up
+                    {t("Sign Up")}
                   </button>
                 )}
               </p>
@@ -812,7 +812,7 @@ export default function Login() {
 
             {selectedRole === "client" && (
               <p className="mt-4 text-center text-sm text-gray-500">
-                Don't have an account? Please contact your administrator.
+                {t("Don't have an account? Please contact your administrator.")}
               </p>
             )}
 
@@ -821,7 +821,7 @@ export default function Login() {
               onClick={() => navigate(-1)}
               className="mt-5 w-full text-center text-sm font-medium text-violet-500 transition hover:text-violet-600"
             >
-              ← Back
+              {t("← Back")}
             </button>
           </motion.div>
         </div>

@@ -34,7 +34,7 @@ export default function ClientOverview() {
     },
     {
       title: t("Status"),
-      value: client?.status || t("active"),
+      value: t(client?.status || "active"),
       icon: Activity,
     },
   ];
@@ -190,7 +190,7 @@ export default function ClientOverview() {
 
           <InfoItem label={t("Tone")} value={client?.chatbot?.tone} />
 
-          <InfoItem label={t("Status")} value={client?.status} />
+          <InfoItem label={t("Status")} value={t(client?.status || "inactive")} />
         </div>
       </div>
 

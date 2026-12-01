@@ -2,8 +2,10 @@ import React, { useState } from "react";
 import { User, Mail, Shield, Camera, Save, Lock } from "lucide-react";
 
 import { useSelector } from "react-redux";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function AdminProfile() {
+  const { t } = useLanguage();
   const { profileDetails } = useSelector(
     (state) => state?.authReducer?.AuthSlice,
   );
@@ -66,7 +68,7 @@ export default function AdminProfile() {
             dark:text-white
           "
         >
-          Admin Profile
+          {t("Admin Profile")}
         </h1>
 
         <p
@@ -77,7 +79,7 @@ export default function AdminProfile() {
             dark:text-gray-400
           "
         >
-          Manage your administrator profile information.
+          {t("Manage your administrator profile information.")}
         </p>
       </div>
 
@@ -98,7 +100,7 @@ export default function AdminProfile() {
             dark:text-emerald-400
           "
         >
-          {successMessage}
+          {t(successMessage)}
         </div>
       )}
 
@@ -124,7 +126,7 @@ export default function AdminProfile() {
                 dark:text-white
               "
             >
-              Profile Information
+              {t("Profile Information")}
             </h2>
 
             <p
@@ -135,7 +137,7 @@ export default function AdminProfile() {
                 dark:text-gray-400
               "
             >
-              Update your personal information and profile picture.
+              {t("Update your personal information and profile picture.")}
             </p>
           </div>
 
@@ -222,7 +224,7 @@ export default function AdminProfile() {
                   dark:text-white
                 "
               >
-                {fullName || "Administrator"}
+                {fullName || t("Administrator")}
               </p>
 
               <p
@@ -233,7 +235,7 @@ export default function AdminProfile() {
                   dark:text-gray-400
                 "
               >
-                JPG, PNG or WEBP. Maximum recommended size 2MB.
+                {t("JPG, PNG or WEBP. Maximum recommended size 2MB.")}
               </p>
             </div>
           </div>
@@ -260,7 +262,7 @@ export default function AdminProfile() {
                 dark:text-white
               "
             >
-              Basic Information
+              {t("Basic Information")}
             </h2>
           </div>
 
@@ -284,7 +286,7 @@ export default function AdminProfile() {
                   dark:text-gray-400
                 "
               >
-                Full Name
+                {t("Full Name")}
               </label>
 
               <div className="relative">
@@ -303,7 +305,7 @@ export default function AdminProfile() {
                   type="text"
                   value={fullName}
                   onChange={(event) => setFullName(event.target.value)}
-                  placeholder="Enter full name"
+                  placeholder={t("Enter full name")}
                   className="
                     h-11
                     w-full
@@ -339,7 +341,7 @@ export default function AdminProfile() {
                   dark:text-gray-400
                 "
               >
-                Email Address
+                {t("Email Address")}
               </label>
 
               <div className="relative">
@@ -385,7 +387,7 @@ export default function AdminProfile() {
                   text-gray-400
                 "
               >
-                Email address cannot be changed here.
+                {t("Email address cannot be changed here.")}
               </p>
             </div>
           </div>
@@ -412,7 +414,7 @@ export default function AdminProfile() {
                 dark:text-white
               "
             >
-              Account Information
+              {t("Account Information")}
             </h2>
           </div>
 
@@ -460,7 +462,7 @@ export default function AdminProfile() {
                     dark:text-gray-400
                   "
                 >
-                  Role
+                  {t("Role")}
                 </p>
 
                 <p
@@ -472,7 +474,7 @@ export default function AdminProfile() {
                     dark:text-white
                   "
                 >
-                  Administrator
+                  {t("Administrator")}
                 </p>
               </div>
             </div>
@@ -513,7 +515,7 @@ export default function AdminProfile() {
                     dark:text-gray-400
                   "
                 >
-                  Account Status
+                  {t("Account Status")}
                 </p>
 
                 <p
@@ -525,7 +527,7 @@ export default function AdminProfile() {
                     dark:text-emerald-400
                   "
                 >
-                  Active
+                  {t("Active")}
                 </p>
               </div>
             </div>
@@ -556,7 +558,7 @@ export default function AdminProfile() {
           >
             <Save size={15} />
 
-            {loading ? "Saving..." : "Save Changes"}
+            {loading ? t("Saving...") : t("Save Changes")}
           </button>
         </div>
       </form>

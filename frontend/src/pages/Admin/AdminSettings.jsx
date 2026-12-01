@@ -146,7 +146,7 @@ export default function AdminSettings() {
   ) {
     modelOptions.unshift({
       value: settings.aiModel,
-      label: `${settings.aiModel} (saved)`,
+      label: t("{model} (saved)", { model: settings.aiModel }),
     });
   }
 
@@ -238,7 +238,7 @@ export default function AdminSettings() {
         </h2>
 
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          {getErrorMessage(error)}
+          {t(getErrorMessage(error))}
         </p>
 
         <button
@@ -450,7 +450,7 @@ export default function AdminSettings() {
                           disabled={isGeminiModelsFetching}
                           className="shrink-0 font-medium underline disabled:opacity-60"
                         >
-                          Retry
+                          {t("Retry")}
                         </button>
                       </div>
                     )}
@@ -458,7 +458,7 @@ export default function AdminSettings() {
                       !isGeminiModelsError &&
                       modelOptions.length === 0 && (
                         <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                          No Gemini models are available for this API key.
+                          {t("No Gemini models are available for this API key.")}
                         </p>
                       )}
                   </div>

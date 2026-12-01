@@ -20,8 +20,10 @@ import {
   useDeleteAdminClient,
 } from "../../hooks/Admin/useAdminClients";
 import ConfirmModal from "../../components/ClientComponent/ConfirmModal";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function AdminClient() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [searchValue, setSearchValue] = useState("");
@@ -135,11 +137,11 @@ export default function AdminClient() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-xl font-bold text-gray-900 dark:text-white">
-            Clients
+            {t("Clients")}
           </h1>
 
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Manage and monitor all registered clients.
+            {t("Manage and monitor all registered clients.")}
           </p>
         </div>
 
@@ -151,7 +153,7 @@ export default function AdminClient() {
             className="flex h-10 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 text-xs font-medium text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-[#11151d] dark:text-gray-300 dark:hover:bg-white/5"
           >
             <RefreshCw size={15} className={isFetching ? "animate-spin" : ""} />
-            Refresh
+            {t("Refresh")}
           </button>
 
           <button
@@ -163,7 +165,7 @@ export default function AdminClient() {
             className="flex h-10 items-center gap-2 rounded-lg bg-blue-600 px-3.5 text-xs font-semibold text-white transition hover:bg-blue-700"
           >
             <Plus size={15} />
-            Add Client
+            {t("Add Client")}
           </button>
         </div>
       </div>
@@ -203,7 +205,7 @@ export default function AdminClient() {
             type="text"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search clients..."
+            placeholder={t("Search clients...")}
             className="w-full bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-400 dark:text-white"
           />
 
@@ -212,8 +214,8 @@ export default function AdminClient() {
               type="button"
               onClick={handleClearSearch}
               disabled={isFetching}
-              aria-label="Clear search"
-              title="Clear search"
+              aria-label={t("Clear search")}
+              title={t("Clear search")}
               className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-gray-400 transition hover:bg-gray-200 hover:text-gray-700 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-white/10 dark:hover:text-white"
             >
               <X size={15} />
@@ -226,19 +228,19 @@ export default function AdminClient() {
           rounded="rounded-lg"
           value={statusFilter}
           onChange={handleStatusChange}
-          placeholder="All Status"
+          placeholder={t("All Status")}
           options={[
             {
               value: "all",
-              label: "All Status",
+              label: t("All Status"),
             },
             {
               value: "active",
-              label: "Active",
+              label: t("Active"),
             },
             {
               value: "inactive",
-              label: "Inactive",
+              label: t("Inactive"),
             },
           ]}
           className="w-full sm:w-auto dark:border-white/10 dark:bg-[#0f131a] dark:text-gray-300"
@@ -249,7 +251,7 @@ export default function AdminClient() {
 
       {error && (
         <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
-          {error.message || "Failed to load clients."}
+          {t(error.message || "Failed to load clients.")}
         </div>
       )}
 
@@ -298,17 +300,18 @@ export default function AdminClient() {
 
       <ConfirmModal
         isOpen={Boolean(isConfirmOpen)}
-        title="Delete Client?"
+        title={t("Delete Client?")}
         message={
           <>
-            Are you sure you want to delete{" "}
-            <strong>{selectedClient?.user?.fullName}</strong> this client?
+            {t("Are you sure you want to delete")}{" "}
+            <strong>{selectedClient?.user?.fullName}</strong>{" "}
+            {t("this client?")}
             <br />
-            <span className="text-xs">This action cannot be undone.</span>
+            <span className="text-xs">{t("This action cannot be undone.")}</span>
           </>
         }
-        confirmText="Delete"
-        cancelText="Cancel"
+        confirmText={t("Delete")}
+        cancelText={t("Cancel")}
         loading={deleteLoading}
         onCancel={() => {
           if (!deleteLoading) {
@@ -323,12 +326,14 @@ export default function AdminClient() {
 }
 
 const StatCard = ({ title, value, icon: Icon, description }) => {
+  const { t } = useLanguage();
+
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-[#11151d]">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-            {title}
+            {t(title)}
           </p>
 
           <h2 className="mt-2 text-2xl font-bold text-gray-900 dark:text-white">
@@ -336,7 +341,7 @@ const StatCard = ({ title, value, icon: Icon, description }) => {
           </h2>
 
           <p className="mt-1 text-[11px] text-gray-400 dark:text-gray-500">
-            {description}
+            {t(description)}
           </p>
         </div>
 

@@ -572,7 +572,7 @@ export default function Welcome() {
                     <Image size={16} />
 
                     <span className="hidden text-xs lg:inline">
-                      Create image
+                      {t("Create image")}
                     </span>
                   </button>
 
@@ -684,11 +684,13 @@ export default function Welcome() {
                 "
               >
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                  {item}
+                  {t(item)}
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-400">
-                  AI powered assistant for {item.toLowerCase()}.
+                  {t("AI powered assistant for {industry}.", {
+                    industry: t(item).toLowerCase(),
+                  })}
                 </p>
               </div>
             ))}
@@ -1077,7 +1079,7 @@ export default function Welcome() {
                     <Image size={16} />
 
                     <span className="hidden text-xs lg:inline">
-                      Create image
+                      {t("Create image")}
                     </span>
                   </button>
 
@@ -1173,7 +1175,7 @@ export default function Welcome() {
             </form>
             <div className="mt-2 flex items-center justify-between dark:border-white/10">
               <span className="text-xs text-gray-400 dark:text-gray-500">
-                Maximum 500 characters
+                {t("Maximum 500 characters")}
               </span>
 
               <span

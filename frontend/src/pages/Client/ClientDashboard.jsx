@@ -36,6 +36,7 @@ const UsageCard = ({
   unit,
   color = "blue",
 }) => {
+  const { t } = useLanguage();
   const percentage = limit > 0 ? Math.min((used / limit) * 100, 100) : 0;
 
   const remaining = Math.max(limit - used, 0);
@@ -109,7 +110,7 @@ const UsageCard = ({
           </span>
 
           <span className="text-sm text-gray-400 dark:text-gray-500">
-            / {formatNumber(limit)} {unit}
+            / {formatNumber(limit)} {t(unit)}
           </span>
         </div>
 
@@ -117,7 +118,7 @@ const UsageCard = ({
         <div
           className="mt-4 h-2 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-white/10"
           role="progressbar"
-          aria-label={`${title} usage`}
+          aria-label={t("{title} usage", { title })}
           aria-valuenow={Math.round(percentage)}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -130,11 +131,11 @@ const UsageCard = ({
 
         <div className="mt-3 flex items-center justify-between gap-2">
           <span className="text-xs text-gray-500 dark:text-gray-400">
-            Used this billing period
+            {t("Used this billing period")}
           </span>
 
           <span className="text-xs font-semibold text-gray-700 dark:text-gray-200">
-            {formatNumber(remaining)} left
+            {formatNumber(remaining)} {t("left")}
           </span>
         </div>
       </div>
@@ -191,6 +192,24 @@ export default function ClientDashboard() {
   }
 
   const chatbot = clientDetails?.chatbot || {};
+  const tokenPercentage =
+    usage?.tokens?.limit > 0
+      ? ((usage?.tokens?.used / usage?.tokens?.limit) * 100).toFixed(1)
+      : "0.0";
+  const conversationPercentage =
+    usage?.conversations?.limit > 0
+      ? (
+          (usage?.conversations?.used / usage?.conversations?.limit) *
+          100
+        ).toFixed(0)
+      : "0";
+  const responsePercentage =
+    usage?.aiResponses?.limit > 0
+      ? (
+          (usage?.aiResponses?.used / usage?.aiResponses?.limit) *
+          100
+        ).toFixed(0)
+      : "0";
 
   return (
     <div className="min-h-full w-full bg-transparent text-gray-900 dark:text-white">
@@ -255,7 +274,7 @@ export default function ClientDashboard() {
               size={16}
               className={isFetching || isFetchingClient ? "animate-spin" : ""}
             />
-            Refresh
+            {t("Refresh")}
           </button>
 
           {/* Settings Button */}
@@ -286,7 +305,7 @@ export default function ClientDashboard() {
             "
           >
             <Settings size={16} />
-            Settings
+            {t("Settings")}
           </button>
         </div>
       </div>
@@ -297,7 +316,7 @@ export default function ClientDashboard() {
           title={t("Client")}
           value={clientDetails?.businessName || t("Not configured")}
           icon={Building2}
-          description={clientDetails?.status || "inactive"}
+          description={t(clientDetails?.status || "inactive")}
         />
 
         <StatCard
@@ -317,10 +336,10 @@ export default function ClientDashboard() {
         />
 
         <StatCard
-          title={t("Chatbot")}
+          title=          {t("Chatbot")}
           value={chatbot?.name || t("AI Assistant")}
           icon={Bot}
-          description={chatbot?.language || "English"}
+          description={t(chatbot?.language || "English")}
         />
       </div>
 
@@ -397,33 +416,18 @@ export default function ClientDashboard() {
 
               <div>
                 <p className="text-sm font-medium text-gray-800 dark:text-gray-200">
-                  Usage summary
+                  {t("Usage summary")}
                 </p>
 
                 <p className="mt-1 text-xs leading-5 text-gray-500 dark:text-gray-400">
-                  You have used{" "}
-                  {usage?.tokens?.limit > 0
-                    ? (
-                        (usage?.tokens?.used / usage?.tokens?.limit) *
-                        100
-                      ).toFixed(1)
-                    : "0.0"}
-                  % of your token quota,{" "}
-                  {usage?.conversations?.limit > 0
-                    ? (
-                        (usage?.conversations?.used /
-                          usage?.conversations?.limit) *
-                        100
-                      ).toFixed(0)
-                    : "0"}
-                  % of your conversation quota and{" "}
-                  {usage?.aiResponses?.limit > 0
-                    ? (
-                        (usage?.aiResponses?.used / usage?.aiResponses?.limit) *
-                        100
-                      ).toFixed(0)
-                    : "0"}
-                  % of your AI response quota.
+                  {t(
+                    "You have used {tokens}% of your token quota, {conversations}% of your conversation quota and {responses}% of your AI response quota.",
+                    {
+                      tokens: tokenPercentage,
+                      conversations: conversationPercentage,
+                      responses: responsePercentage,
+                    },
+                  )}
                 </p>
               </div>
             </div>
@@ -441,7 +445,7 @@ export default function ClientDashboard() {
                     dark:hover:text-blue-300
                   "
                 >
-                  View More
+                  {t("View More")}
                   <ArrowRight size={16} />
                 </button>
               </div>
@@ -564,7 +568,7 @@ export default function ClientDashboard() {
           />
           <InfoItem
             label={t("Status")}
-            value={clientDetails?.status || "inactive"}
+            value={t(clientDetails?.status || "inactive")}
           />
         </div>
 
@@ -579,7 +583,7 @@ export default function ClientDashboard() {
               "
           >
             <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-              Welcome Message
+              {t("Welcome Message")}
             </p>
 
             <p className="mt-1 text-sm text-gray-800 dark:text-gray-200">

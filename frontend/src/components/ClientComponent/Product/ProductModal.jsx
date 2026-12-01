@@ -1175,7 +1175,7 @@ export default function ProductModal({
                 dark:hover:bg-white/5
               "
             >
-              Cancel
+              {translate("Cancel")}
             </button>
 
             <button

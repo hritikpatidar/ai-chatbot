@@ -352,7 +352,10 @@ export default function TicketModal({
                         name={field.name}
                         value={field.value}
                         onChange={field.onChange}
-                        options={STATUS_OPTIONS}
+                        options={STATUS_OPTIONS.map((option) => ({
+                          ...option,
+                          label: translate(option.label),
+                        }))}
                         rounded="rounded-lg"
                         disabled={isSaving}
                         error={errors.status?.message}

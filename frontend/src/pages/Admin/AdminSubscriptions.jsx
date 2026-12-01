@@ -952,6 +952,7 @@
 import React, { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useSearchParams } from "react-router-dom";
+import { useLanguage } from "../../context/LanguageContext";
 
 import {
   CreditCard,
@@ -1007,6 +1008,8 @@ const formatMonthlyRevenue = (revenue = []) => {
 };
 
 const SubscriptionStat = ({ title, value, change, icon }) => {
+  const { t } = useLanguage();
+
   return (
     <div
       className="
@@ -1067,7 +1070,7 @@ const SubscriptionStat = ({ title, value, change, icon }) => {
           dark:text-gray-400
         "
       >
-        {title}
+        {t(title)}
       </p>
 
       <p
@@ -1095,11 +1098,12 @@ const PlanCard = ({
   icon,
   popular = false,
 }) => {
+  const { t } = useLanguage();
   return (
     <div className="relative rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#11161f]">
       {popular && (
         <span className="absolute right-4 top-4 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
-          Popular
+          {t("Popular")}
         </span>
       )}
 
@@ -1125,13 +1129,13 @@ const PlanCard = ({
         </span>
 
         <span className="text-xs text-gray-500 dark:text-gray-400">
-          /{interval === "year" ? "year" : "month"}
+          /{t(interval === "year" ? "year" : "month")}
         </span>
       </div>
 
       <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-3 dark:border-white/10">
         <span className="text-xs text-gray-500 dark:text-gray-400">
-          Active subscribers
+          {t("Active subscribers")}
         </span>
 
         <span className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -1147,7 +1151,7 @@ const PlanCard = ({
               : "bg-gray-100 text-gray-500 dark:bg-white/5 dark:text-gray-400"
           }`}
         >
-          {status === "active" ? "Available" : "Inactive"}
+          {t(status === "active" ? "Available" : "Inactive")}
         </span>
       </div>
     </div>
@@ -1155,6 +1159,7 @@ const PlanCard = ({
 };
 
 const StatusBadge = ({ status }) => {
+  const { t } = useLanguage();
   const config = {
     active: {
       text: "Active",
@@ -1217,12 +1222,14 @@ const StatusBadge = ({ status }) => {
       className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium ${item.className}`}
     >
       {item.icon}
-      {item.text}
+      {t(item.text)}
     </span>
   );
 };
 
 const TableHead = ({ children }) => {
+  const { t } = useLanguage();
+
   return (
     <th
       className="
@@ -1239,12 +1246,14 @@ const TableHead = ({ children }) => {
         dark:text-gray-400
       "
     >
-      {children}
+      {t(children)}
     </th>
   );
 };
 
 const MobileInfo = ({ label, value }) => {
+  const { t } = useLanguage();
+
   return (
     <div>
       <p
@@ -1255,7 +1264,7 @@ const MobileInfo = ({ label, value }) => {
           text-gray-400
         "
       >
-        {label}
+        {t(label)}
       </p>
 
       <p
@@ -1274,6 +1283,7 @@ const MobileInfo = ({ label, value }) => {
 };
 
 export default function AdminSubscriptions() {
+  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const routeSearch = searchParams.get("search") || "";
   const [search, setSearch] = useState(routeSearch);
@@ -1338,11 +1348,11 @@ export default function AdminSubscriptions() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
-            Subscriptions
+            {t("Subscriptions")}
           </h1>
 
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Monitor client subscriptions and platform revenue
+            {t("Monitor client subscriptions and platform revenue")}
           </p>
         </div>
 
@@ -1353,7 +1363,7 @@ export default function AdminSubscriptions() {
           className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-all hover:border-gray-300 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-[#171b23] dark:text-gray-300 dark:hover:bg-white/5"
         >
           <RefreshCw size={16} className={isFetching ? "animate-spin" : ""} />
-          Refresh
+          {t("Refresh")}
         </button>
       </div>
 
@@ -1364,13 +1374,15 @@ export default function AdminSubscriptions() {
 
           <div>
             <p className="text-sm font-semibold text-red-600 dark:text-red-400">
-              Failed to load subscriptions
+              {t("Failed to load subscriptions")}
             </p>
 
             <p className="mt-1 text-xs text-red-500">
-              {error?.response?.data?.message ||
-                error?.message ||
-                "Something went wrong. Please try again."}
+              {t(
+                error?.response?.data?.message ||
+                  error?.message ||
+                  "Something went wrong. Please try again.",
+              )}
             </p>
           </div>
 
@@ -1379,7 +1391,7 @@ export default function AdminSubscriptions() {
             onClick={() => refetch()}
             className="ml-auto text-sm font-semibold text-red-600 dark:text-red-400"
           >
-            Retry
+            {t("Retry")}
           </button>
         </div>
       )}
@@ -1419,7 +1431,7 @@ export default function AdminSubscriptions() {
                 title={plan.name}
                 price={formatCurrency(plan.amount, plan.currency)}
                 interval={plan.interval}
-                subscribers={`${formatNumber(plan.totalSubscribers)} subscribers`}
+                subscribers={`${formatNumber(plan.totalSubscribers)} ${t("subscribers")}`}
                 activeSubscribers={plan.activeSubscribers}
                 status={plan.status}
                 icon={
@@ -1448,7 +1460,7 @@ export default function AdminSubscriptions() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search client, email or subscription ID..."
+              placeholder={t("Search client, email or subscription ID...")}
               className="w-full bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400 dark:text-white"
             />
           </div>
@@ -1465,18 +1477,18 @@ export default function AdminSubscriptions() {
                   value={field.value}
                   onChange={field.onChange}
                   options={[
-                    { value: "all", label: "All Status" },
-                    { value: "active", label: "Active" },
-                    { value: "trialing", label: "Trialing" },
-                    { value: "past_due", label: "Past Due" },
-                    { value: "canceled", label: "Canceled" },
-                    { value: "unpaid", label: "Unpaid" },
-                    { value: "incomplete", label: "Incomplete" },
+                    { value: "all", label: t("All Status") },
+                    { value: "active", label: t("Active") },
+                    { value: "trialing", label: t("Trialing") },
+                    { value: "past_due", label: t("Past Due") },
+                    { value: "canceled", label: t("Canceled") },
+                    { value: "unpaid", label: t("Unpaid") },
+                    { value: "incomplete", label: t("Incomplete") },
                     {
                       value: "incomplete_expired",
-                      label: "Incomplete Expired",
+                      label: t("Incomplete Expired"),
                     },
-                    { value: "paused", label: "Paused" },
+                    { value: "paused", label: t("Paused") },
                   ]}
                   rounded="rounded-lg"
                   error={errors.status?.message}
@@ -1529,7 +1541,7 @@ export default function AdminSubscriptions() {
                       <p className="text-sm font-medium text-gray-900 dark:text-white">
                         {item.client?.businessName ||
                           item.user?.fullName ||
-                          "Unknown Client"}
+                          t("Unknown Client")}
                       </p>
 
                       <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
@@ -1555,7 +1567,7 @@ export default function AdminSubscriptions() {
                       </span>
 
                       <span className="ml-1 text-xs text-gray-400">
-                        /{item.interval === "year" ? "year" : "month"}
+                        /{t(item.interval === "year" ? "year" : "month")}
                       </span>
                     </td>
 
@@ -1582,7 +1594,7 @@ export default function AdminSubscriptions() {
                 <tr>
                   <td colSpan={6} className="px-4 py-12 text-center">
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                      No subscriptions found.
+                      {t("No subscriptions found.")}
                     </p>
                   </td>
                 </tr>
@@ -1608,7 +1620,7 @@ export default function AdminSubscriptions() {
                     <p className="truncate text-sm font-semibold text-gray-900 dark:text-white">
                       {item.client?.businessName ||
                         item.user?.fullName ||
-                        "Unknown Client"}
+                        t("Unknown Client")}
                     </p>
 
                     <p className="mt-1 truncate text-xs text-gray-500 dark:text-gray-400">
@@ -1628,7 +1640,7 @@ export default function AdminSubscriptions() {
 
                   <MobileInfo
                     label="Amount"
-                    value={`${formatCurrency(item.amount, item.currency)}/${item.interval === "year" ? "year" : "month"}`}
+                    value={`${formatCurrency(item.amount, item.currency)}/${t(item.interval === "year" ? "year" : "month")}`}
                   />
 
                   <MobileInfo
@@ -1653,7 +1665,7 @@ export default function AdminSubscriptions() {
           ) : (
             <div className="p-10 text-center">
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                No subscriptions found.
+                {t("No subscriptions found.")}
               </p>
             </div>
           )}

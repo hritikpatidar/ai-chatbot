@@ -164,7 +164,7 @@ export default function AdminSidebar({
                     dark:text-white
                   "
                 >
-                  AI Chatbot
+                  {t("AI Chatbot")}
                 </h1>
 
                 <p
@@ -174,7 +174,7 @@ export default function AdminSidebar({
                     dark:text-gray-400
                   "
                 >
-                  Admin Panel
+                  {t("Admin Panel")}
                 </p>
               </div>
             )}
@@ -215,7 +215,7 @@ export default function AdminSidebar({
                 dark:text-gray-500
               "
             >
-              Main Menu
+              {t("Main Menu")}
             </p>
           )}
 

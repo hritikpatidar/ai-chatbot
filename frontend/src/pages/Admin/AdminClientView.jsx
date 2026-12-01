@@ -22,8 +22,10 @@ import profile from "../../assets/profile1.jpg"
 
 import { useAdminClientDetails } from "../../hooks/Admin/useAdminClients";
 import { getImageUrl } from "../../utils/imageUrl";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function AdminClientView() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const { clientId } = useParams();
 
@@ -66,11 +68,11 @@ export default function AdminClientView() {
           className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
         >
           <ArrowLeft size={17} />
-          Back to Clients
+          {t("Back to Clients")}
         </button>
 
         <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-sm text-red-600 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
-          {error?.message || "Failed to load client details."}
+          {t(error?.message || "Failed to load client details.")}
         </div>
       </div>
     );
@@ -85,11 +87,11 @@ export default function AdminClientView() {
           className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
         >
           <ArrowLeft size={17} />
-          Back to Clients
+          {t("Back to Clients")}
         </button>
 
         <div className="rounded-xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500 dark:border-white/10 dark:bg-[#11151d] dark:text-gray-400">
-          Client details not found.
+          {t("Client details not found.")}
         </div>
       </div>
     );
@@ -123,7 +125,7 @@ export default function AdminClientView() {
             className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-gray-600 transition hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400"
           >
             <ArrowLeft size={17} />
-            Back to Clients
+            {t("Back to Clients")}
           </button>
 
           <div className="flex items-center gap-3">
@@ -131,7 +133,7 @@ export default function AdminClientView() {
               {user?.profileImage ? (
                 <img
                   src={getImageUrl(user?.profileImage, profile)}
-                  alt={businessName || "Client"}
+                  alt={businessName || t("Client")}
                   className="h-full w-full object-cover"
                 />
               ) : (
@@ -141,11 +143,11 @@ export default function AdminClientView() {
 
             <div>
               <h1 className="text-xl font-bold text-gray-900 dark:text-white">
-                {businessName || "Client Details"}
+                {businessName || t("Client Details")}
               </h1>
 
               <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Client account and chatbot configuration
+                {t("Client account and chatbot configuration")}
               </p>
             </div>
           </div>
@@ -158,7 +160,7 @@ export default function AdminClientView() {
           className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 text-xs font-medium text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-[#11151d] dark:text-gray-300 dark:hover:bg-white/5"
         >
           <RefreshCw size={15} className={isFetching ? "animate-spin" : ""} />
-          Refresh
+          {t("Refresh")}
         </button>
       </div>
 
@@ -172,14 +174,14 @@ export default function AdminClientView() {
         <InfoStat
           icon={ShieldCheck}
           title="Status"
-          value={status || "—"}
+          value={status ? t(status) : "—"}
           status={status}
         />
 
         <InfoStat
           icon={Bot}
           title="Chatbot"
-          value={chatbot.name || "Not configured"}
+          value={chatbot.name || t("Not configured")}
         />
       </div>
 
@@ -291,7 +293,7 @@ export default function AdminClientView() {
                 className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
               >
                 <MapPin size={16} />
-                View location on Google Maps
+                {t("View location on Google Maps")}
                 <ExternalLink size={14} />
               </a>
             </div>
@@ -307,9 +309,12 @@ export default function AdminClientView() {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <DetailItem label="Chatbot Name" value={chatbot.name} />
 
-          <DetailItem label="Language" value={formatValue(chatbot.language)} />
+          <DetailItem
+            label="Language"
+            value={t(formatValue(chatbot.language))}
+          />
 
-          <DetailItem label="Tone" value={formatValue(chatbot.tone)} />
+          <DetailItem label="Tone" value={t(formatValue(chatbot.tone))} />
 
           <div className="md:col-span-2">
             <DetailItem
@@ -374,7 +379,7 @@ export default function AdminClientView() {
 
           <DetailItem label="Email" value={user.email} />
 
-          <DetailItem label="Role" value={formatValue(user.role)} />
+          <DetailItem label="Role" value={t(formatValue(user.role))} />
 
           <DetailItem label="User ID" value={user._id} copyable />
 
@@ -403,6 +408,8 @@ export default function AdminClientView() {
 }
 
 const SectionCard = ({ icon: Icon, title, description, children }) => {
+  const { t } = useLanguage();
+
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-[#11151d] sm:p-6">
       <div className="mb-5 flex items-start gap-3">
@@ -412,11 +419,11 @@ const SectionCard = ({ icon: Icon, title, description, children }) => {
 
         <div>
           <h2 className="text-sm font-semibold text-gray-900 dark:text-white">
-            {title}
+            {t(title)}
           </h2>
 
           <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            {description}
+            {t(description)}
           </p>
         </div>
       </div>
@@ -427,6 +434,7 @@ const SectionCard = ({ icon: Icon, title, description, children }) => {
 };
 
 const DetailItem = ({ label, value, multiline = false, copyable = false }) => {
+  const { t } = useLanguage();
   const [copied, setCopied] = React.useState(false);
 
   const handleCopy = async () => {
@@ -447,7 +455,7 @@ const DetailItem = ({ label, value, multiline = false, copyable = false }) => {
   return (
     <div>
       <p className="mb-1.5 text-xs font-medium text-gray-500 dark:text-gray-400">
-        {label}
+        {t(label)}
       </p>
 
       <div
@@ -468,7 +476,7 @@ const DetailItem = ({ label, value, multiline = false, copyable = false }) => {
             type="button"
             onClick={handleCopy}
             className="absolute right-2 top-2 rounded-md p-1.5 text-gray-400 opacity-0 transition hover:bg-gray-200 hover:text-gray-700 group-hover:opacity-100 dark:hover:bg-white/10 dark:hover:text-white"
-            title="Copy"
+            title={t("Copy")}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
           </button>
@@ -488,10 +496,12 @@ const ContactItem = ({
   copied,
   onCopy,
 }) => {
+  const { t } = useLanguage();
+
   return (
     <div>
       <p className="mb-1.5 text-xs font-medium text-gray-500 dark:text-gray-400">
-        {label}
+        {t(label)}
       </p>
 
       <div className="flex min-h-10.5 items-center gap-3 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 dark:border-white/10 dark:bg-[#171b23]">
@@ -517,7 +527,7 @@ const ContactItem = ({
             type="button"
             onClick={() => onCopy(value, copyKey)}
             className="shrink-0 rounded-md p-1.5 text-gray-400 transition hover:bg-gray-200 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-white"
-            title="Copy"
+            title={t("Copy")}
           >
             {copied === copyKey ? <Check size={14} /> : <Copy size={14} />}
           </button>
@@ -539,6 +549,8 @@ const ContactItem = ({
 };
 
 const InfoStat = ({ icon: Icon, title, value, status }) => {
+  const { t } = useLanguage();
+
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-[#11151d]">
       <div className="flex items-center gap-3">
@@ -548,7 +560,7 @@ const InfoStat = ({ icon: Icon, title, value, status }) => {
 
         <div className="min-w-0">
           <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-            {title}
+            {t(title)}
           </p>
 
           {status ? (
@@ -573,9 +585,11 @@ const InfoStat = ({ icon: Icon, title, value, status }) => {
 };
 
 const EmptyState = ({ message }) => {
+  const { t } = useLanguage();
+
   return (
     <div className="rounded-lg border border-dashed border-gray-200 bg-gray-50 p-6 text-center text-sm text-gray-500 dark:border-white/10 dark:bg-[#171b23] dark:text-gray-400">
-      {message}
+      {t(message)}
     </div>
   );
 };

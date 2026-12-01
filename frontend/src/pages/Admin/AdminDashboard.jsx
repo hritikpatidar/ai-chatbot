@@ -21,9 +21,9 @@ import { useLanguage } from "../../context/LanguageContext";
 import useAdminDashboard from "../../hooks/Admin/useAdminDashboard";
 
 //  HELPERS
-const formatRelativeTime = (date) => {
+const formatRelativeTime = (date, t) => {
   if (!date) {
-    return "Never";
+    return t("Never");
   }
 
   const parsedDate = new Date(date);
@@ -35,7 +35,7 @@ const formatRelativeTime = (date) => {
   const diff = Date.now() - parsedDate.getTime();
 
   if (diff < 0) {
-    return "Just now";
+    return t("Just now");
   }
 
   const seconds = Math.floor(diff / 1000);
@@ -44,23 +44,25 @@ const formatRelativeTime = (date) => {
   const days = Math.floor(hours / 24);
 
   if (seconds < 60) {
-    return "Just now";
+    return t("Just now");
   }
 
   if (minutes < 60) {
-    return `${minutes} min ago`;
+    return t("{count} min ago", { count: minutes });
   }
 
   if (hours < 24) {
-    return `${hours} hour${hours > 1 ? "s" : ""} ago`;
+    return t(hours === 1 ? "{count} hour ago" : "{count} hours ago", {
+      count: hours,
+    });
   }
 
   if (days === 1) {
-    return "Yesterday";
+    return t("Yesterday");
   }
 
   if (days < 30) {
-    return `${days} days ago`;
+    return t("{count} days ago", { count: days });
   }
 
   return parsedDate.toLocaleDateString("en-IN", {
@@ -370,7 +372,7 @@ export default function AdminDashboard() {
                   dark:text-red-400
                 "
               >
-                Failed to load dashboard
+                {t("Failed to load dashboard")}
               </p>
               <p
                 className="
@@ -380,8 +382,10 @@ export default function AdminDashboard() {
                   dark:text-red-400
                 "
               >
-                {error?.message ||
-                  "Something went wrong while loading dashboard data."}
+                {t(
+                  error?.message ||
+                    "Something went wrong while loading dashboard data.",
+                )}
               </p>
             </div>
           </div>
@@ -400,7 +404,7 @@ export default function AdminDashboard() {
               hover:bg-red-700
             "
           >
-            Retry
+            {t("Retry")}
           </button>
         </div>
       )}
@@ -690,7 +694,7 @@ export default function AdminDashboard() {
                               dark:text-gray-900
                             "
                           >
-                            {formatNumber(item.value)} clients
+                            {formatNumber(item.value)} {t("clients")}
                           </div>
 
                           {/* Bar */}
@@ -893,7 +897,7 @@ export default function AdminDashboard() {
                   dark:text-white
                 "
               >
-                System Overview
+                {t("System Overview")}
               </h2>
 
               <p
@@ -903,7 +907,7 @@ export default function AdminDashboard() {
                   dark:text-gray-400
                 "
               >
-                Current platform status
+                {t("Current platform status")}
               </p>
             </div>
           </div>
@@ -990,7 +994,7 @@ export default function AdminDashboard() {
                   dark:text-green-400
                 "
               >
-                All systems operational
+                {t("All systems operational")}
               </span>
             </div>
 
@@ -1043,7 +1047,7 @@ export default function AdminDashboard() {
                 dark:text-white
               "
             >
-              Recent Clients
+              {t("Recent Clients")}
             </h2>
 
             <p
@@ -1054,7 +1058,7 @@ export default function AdminDashboard() {
                 dark:text-gray-400
               "
             >
-              Latest registered clients
+              {t("Latest registered clients")}
             </p>
           </div>
 
@@ -1072,7 +1076,7 @@ export default function AdminDashboard() {
               dark:text-blue-400
             "
           >
-            View all
+            {t("View all")}
             <ArrowUpRight size={14} />
           </button>
         </div>
@@ -1117,7 +1121,7 @@ export default function AdminDashboard() {
                   dark:text-white
                 "
               >
-                No clients found
+                {t("No clients found")}
               </p>
 
               <p
@@ -1128,7 +1132,7 @@ export default function AdminDashboard() {
                   dark:text-gray-400
                 "
               >
-                There are no recent clients to display.
+                {t("There are no recent clients to display.")}
               </p>
             </div>
           </div>
@@ -1161,7 +1165,7 @@ export default function AdminDashboard() {
                     client?.businessName ||
                     client?.name ||
                     client?.fullName ||
-                    "Unknown Client";
+                    t("Unknown Client");
                   const email =
                     client?.email ||
                     client?.contact?.email ||
@@ -1291,7 +1295,7 @@ export default function AdminDashboard() {
                               `}
                           />
 
-                          {status === "active" ? "Active" : "Inactive"}
+                          {t(status)}
                         </span>
                       </td>
 
@@ -1328,8 +1332,8 @@ export default function AdminDashboard() {
                           >
                             {chatbotStatus === "online" ||
                             chatbotStatus === "active"
-                              ? "Online"
-                              : "Offline"}
+                              ? t("Online")
+                              : t("Offline")}
                           </span>
                         </span>
                       </td>
@@ -1344,7 +1348,7 @@ export default function AdminDashboard() {
                               dark:text-gray-400
                             "
                         >
-                          {formatRelativeTime(lastLogin)}
+                          {formatRelativeTime(lastLogin, t)}
                         </span>
                       </td>
 
@@ -1439,6 +1443,8 @@ function ProgressItem({ label, value, progress }) {
 
 /* EMPTY CHART */
 function EmptyChart() {
+  const { t } = useLanguage();
+
   return (
     <div
       className="
@@ -1476,7 +1482,7 @@ function EmptyChart() {
           dark:text-gray-300
         "
       >
-        No activity data
+        {t("No activity data")}
       </p>
 
       <p
@@ -1487,7 +1493,7 @@ function EmptyChart() {
           dark:text-gray-500
         "
       >
-        Client activity will appear here.
+        {t("Client activity will appear here.")}
       </p>
     </div>
   );

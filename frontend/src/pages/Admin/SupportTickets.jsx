@@ -22,6 +22,7 @@ import {
 } from "../../hooks/Admin/useSupportTickets";
 import Pagination from "../../components/common/Pagination";
 import CustomSelect from "../../components/common/CustomSelect";
+import { useLanguage } from "../../context/LanguageContext";
 
 const statusStyles = {
   Open: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400",
@@ -54,6 +55,7 @@ const getErrorMessage = (error) =>
   error?.response?.data?.message || error?.message || "Something went wrong";
 
 export default function SupportTickets() {
+  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const routeSearch = searchParams.get("search") || "";
   const [selectedTicketId, setSelectedTicketId] = useState(null);
@@ -221,9 +223,11 @@ export default function SupportTickets() {
       {/* Header */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Support Tickets</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            {t("Support Tickets")}
+          </h1>
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Manage client requests and respond by email.
+            {t("Manage client requests and respond by email.")}
           </p>
         </div>
 
@@ -236,7 +240,7 @@ export default function SupportTickets() {
           className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium transition hover:bg-gray-50 disabled:opacity-60 dark:border-white/10 dark:bg-[#171b23] dark:hover:bg-white/5"
         >
           <RefreshCw size={16} className={isFetching ? "animate-spin" : ""} />
-          Refresh
+          {t("Refresh")}
         </button>
       </div>
 
@@ -244,19 +248,19 @@ export default function SupportTickets() {
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <SummaryCard
           icon={<Ticket size={19} />}
-          label="Total matching tickets"
+          label={t("Total matching tickets")}
           value={pagination.total}
         />
 
         <SummaryCard
           icon={<Clock3 size={19} />}
-          label="High priority on this page"
+          label={t("High priority on this page")}
           value={tickets.filter((ticket) => ticket.priority === "High").length}
         />
 
         <SummaryCard
           icon={<Mail size={19} />}
-          label="Open on this page"
+          label={t("Open on this page")}
           value={tickets.filter((ticket) => ticket.status === "Open").length}
         />
       </div>
@@ -271,7 +275,7 @@ export default function SupportTickets() {
           <input
             value={search}
             onChange={(event) => handleSearchChange(event.target.value)}
-            placeholder="Search ticket, email, subject..."
+            placeholder={t("Search ticket, email, subject...")}
             className="w-full rounded-xl border border-gray-200 bg-transparent py-2.5 pl-9 pr-3 text-sm outline-none focus:border-blue-500 dark:border-white/10"
           />
         </div>
@@ -281,27 +285,27 @@ export default function SupportTickets() {
           rounded="rounded-lg"
           value={statusFilter}
           onChange={(e) => handleStatusFilterChange(e.target.value)}
-          placeholder="All Status"
+          placeholder={t("All Status")}
           options={[
             {
               value: "",
-              label: "All Status",
+              label: t("All Status"),
             },
             {
               value: "Open",
-              label: "Open",
+              label: t("Open"),
             },
             {
               value: "In Progress",
-              label: "In Progress",
+              label: t("In Progress"),
             },
             {
               value: "Resolved",
-              label: "Resolved",
+              label: t("Resolved"),
             },
             {
               value: "Closed",
-              label: "Closed",
+              label: t("Closed"),
             },
           ]}
         />
@@ -311,19 +315,19 @@ export default function SupportTickets() {
           rounded="rounded-lg"
           value={priorityFilter}
           onChange={(e) => handlePriorityFilterChange(e.target.value)}
-          placeholder="All Status"
+          placeholder={t("All priorities")}
           options={[
             {
               value: "",
-              label: "All priorities",
+              label: t("All priorities"),
             },
             {
               value: "Low",
-              label: "Low",
+              label: t("Low"),
             },
             {
               value: "High",
-              label: "High",
+              label: t("High"),
             },
           ]}
         />
@@ -344,12 +348,12 @@ export default function SupportTickets() {
               <table className="w-full min-w-212.5 text-left text-sm">
                 <thead className="border-b border-gray-200 bg-gray-50 text-xs uppercase tracking-wide text-gray-500 dark:border-white/10 dark:bg-white/3">
                   <tr>
-                    <th className="px-5 py-4">Ticket</th>
-                    <th className="px-5 py-4">Client</th>
-                    <th className="px-5 py-4">Plan / Priority</th>
-                    <th className="px-5 py-4">Status</th>
-                    <th className="px-5 py-4">Created</th>
-                    <th className="px-5 py-4">Action</th>
+                    <th className="px-5 py-4">{t("Ticket")}</th>
+                    <th className="px-5 py-4">{t("Client")}</th>
+                    <th className="px-5 py-4">{t("Plan / Priority")}</th>
+                    <th className="px-5 py-4">{t("Status")}</th>
+                    <th className="px-5 py-4">{t("Created")}</th>
+                    <th className="px-5 py-4">{t("Action")}</th>
                   </tr>
                 </thead>
 
@@ -372,7 +376,7 @@ export default function SupportTickets() {
 
                       <td className="px-5 py-4">
                         <p className="font-medium">
-                          {ticket.clientName || "Client"}
+                          {ticket.clientName || t("Client")}
                         </p>
                         <p className="mt-1 text-xs text-gray-500">
                           {ticket.clientEmail}
@@ -389,7 +393,7 @@ export default function SupportTickets() {
                               priorityStyles.Low
                             }`}
                           >
-                            {ticket.priority}
+                            {t(ticket.priority)}
                           </span>
                         </div>
                       </td>
@@ -400,7 +404,7 @@ export default function SupportTickets() {
                             statusStyles[ticket.status] || statusStyles.Open
                           }`}
                         >
-                          {ticket.status}
+                          {t(ticket.status)}
                         </span>
                       </td>
 
@@ -414,7 +418,7 @@ export default function SupportTickets() {
                           onClick={() => openTicket(ticket)}
                           className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold hover:border-blue-500 hover:text-blue-600 dark:border-white/10 dark:hover:text-blue-400"
                         >
-                          View ticket
+                          {t("View ticket")}
                         </button>
                       </td>
                     </tr>
@@ -460,14 +464,14 @@ export default function SupportTickets() {
                     </p>
                   </>
                 ) : (
-                  <h2 className="text-lg font-bold">Ticket details</h2>
+                  <h2 className="text-lg font-bold">{t("Ticket details")}</h2>
                 )}
               </div>
 
               <button
                 type="button"
                 onClick={closeTicket}
-                aria-label="Close ticket"
+                aria-label={t("Close ticket")}
                 className="rounded-lg p-2 hover:bg-gray-100 dark:hover:bg-white/10"
               >
                 <X size={20} />
@@ -486,27 +490,29 @@ export default function SupportTickets() {
                         priorityStyles.Low
                       }`}
                     >
-                      {selectedTicket.priority} priority
+                      {t(selectedTicket.priority)} {t("priority")}
                     </span>
 
                     <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs dark:bg-white/10">
-                      {selectedTicket.planName} plan
+                      {selectedTicket.planName} {t("plan")}
                     </span>
 
                     <span className="text-xs text-gray-500">
-                      Created {formatDate(selectedTicket.createdAt)}
+                      {t("Created {date}", {
+                        date: formatDate(selectedTicket.createdAt),
+                      })}
                     </span>
                   </div>
 
                   {detailFetching && (
                     <p className="mt-2 text-xs text-gray-500">
-                      Refreshing ticket details…
+                      {t("Refreshing ticket details…")}
                     </p>
                   )}
 
                   <div className="mt-5 rounded-xl border border-gray-200 p-4 dark:border-white/10">
                     <h3 className="text-sm font-semibold">
-                      Client description
+                      {t("Client description")}
                     </h3>
                     <p className="mt-2 whitespace-pre-wrap wrap-break-word text-sm leading-6 text-gray-600 dark:text-gray-300">
                       {selectedTicket.description}
@@ -514,11 +520,13 @@ export default function SupportTickets() {
                   </div>
 
                   <div className="mt-6">
-                    <h3 className="mb-3 font-semibold">Reply history</h3>
+                    <h3 className="mb-3 font-semibold">
+                      {t("Reply history")}
+                    </h3>
 
                     {(selectedTicket.replies || []).length === 0 ? (
                       <p className="rounded-xl bg-gray-50 p-4 text-sm text-gray-500 dark:bg-white/3">
-                        No replies yet.
+                        {t("No replies yet.")}
                       </p>
                     ) : (
                       <div className="max-h-100 space-y-3 overflow-y-auto pr-2">
@@ -533,7 +541,7 @@ export default function SupportTickets() {
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <span className="text-sm font-semibold">
-                                {item.sender === "admin" ? "Admin" : "Client"}
+                                {item.sender === "admin" ? t("Admin") : t("Client")}
                               </span>
                               <span className="text-xs text-gray-500">
                                 {formatDate(item.sentAt)}
@@ -551,7 +559,7 @@ export default function SupportTickets() {
 
                   <div className="mt-6">
                     <label className="mb-2 block text-sm font-semibold">
-                      Ticket status
+                      {t("Ticket status")}
                     </label>
                     <CustomSelect
                       size="sm"
@@ -559,23 +567,23 @@ export default function SupportTickets() {
                       disabled={busy}
                       value={selectedTicket.status}
                       onChange={(e) => updateStatus(e.target.value)}
-                      placeholder="All Status"
+                      placeholder={t("All Status")}
                       options={[
                         {
                           value: "Open",
-                          label: "Open",
+                          label: t("Open"),
                         },
                         {
                           value: "In Progress",
-                          label: "In Progress",
+                          label: t("In Progress"),
                         },
                         {
                           value: "Resolved",
-                          label: "Resolved",
+                          label: t("Resolved"),
                         },
                         {
                           value: "Closed",
-                          label: "Closed",
+                          label: t("Closed"),
                         },
                       ]}
                       className="w-full sm:w-auto dark:border-white/10 dark:bg-[#0f131a] dark:text-gray-300"
@@ -584,13 +592,13 @@ export default function SupportTickets() {
 
                   <form onSubmit={sendReply} className="mt-6">
                     <label className="mb-2 block text-sm font-semibold">
-                      Reply to client by email
+                      {t("Reply to client by email")}
                     </label>
 
                     <textarea
                       value={reply}
                       onChange={(event) => setReply(event.target.value)}
-                      placeholder="Write your reply here..."
+                      placeholder={t("Write your reply here...")}
                       rows={5}
                       maxLength={10000}
                       required
@@ -603,23 +611,23 @@ export default function SupportTickets() {
                         rounded="rounded-lg"
                         value={replyStatus}
                         onChange={(e) => setReplyStatus(e.target.value)}
-                        placeholder="All Status"
+                        placeholder={t("All Status")}
                         options={[
                           {
                             value: "Open",
-                            label: "Open",
+                            label: t("Open"),
                           },
                           {
                             value: "In Progress",
-                            label: "In Progress",
+                            label: t("In Progress"),
                           },
                           {
                             value: "Resolved",
-                            label: "Resolved",
+                            label: t("Resolved"),
                           },
                           {
                             value: "Closed",
-                            label: "Closed",
+                            label: t("Closed"),
                           },
                         ]}
                         className="w-full sm:w-auto dark:border-white/10 dark:bg-[#0f131a] dark:text-gray-300"
@@ -634,7 +642,9 @@ export default function SupportTickets() {
                         ) : (
                           <Send size={16} />
                         )}
-                        {replyMutation.isPending ? "Sending..." : "Send Reply"}
+                        {replyMutation.isPending
+                          ? t("Sending...")
+                          : t("Send Reply")}
                       </button>
                     </div>
                   </form>
@@ -669,12 +679,14 @@ function LoadingState() {
 }
 
 function EmptyState() {
+  const { t } = useLanguage();
+
   return (
     <div className="flex min-h-56 flex-col items-center justify-center px-5 text-center">
       <Ticket size={32} className="text-gray-400" />
-      <h3 className="mt-3 font-semibold">No tickets found</h3>
+      <h3 className="mt-3 font-semibold">{t("No tickets found")}</h3>
       <p className="mt-1 text-sm text-gray-500">
-        Try changing the search or filters.
+        {t("Try changing the search or filters.")}
       </p>
     </div>
   );

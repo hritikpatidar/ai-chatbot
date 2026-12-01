@@ -545,7 +545,7 @@ const NotificationDropdown = () => {
                                 size={12}
                                 className="animate-spin"
                               />
-                              Marking as read...
+                              {translate("Marking as read...")}
                             </span>
                           )}
                         </div>
@@ -575,7 +575,7 @@ const NotificationDropdown = () => {
                 dark:text-indigo-400 dark:hover:bg-indigo-500/10
               "
             >
-              View all notifications
+              {translate("View all notifications")}
             </button>
           </div>
         </div>

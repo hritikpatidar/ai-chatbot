@@ -757,7 +757,7 @@ export default function Signup() {
                     dark:text-gray-400
                   "
                 >
-                  I agree to{" "}
+                  {t("I agree to")}{" "}
                   <button
                     type="button"
                     className="
@@ -770,9 +770,9 @@ export default function Signup() {
                     "
                     onClick={() => navigate("/terms-and-conditions")}
                   >
-                    Terms & Conditions
+                    {t("Terms & Conditions")}
                   </button>{" "}
-                  and{" "}
+                  {t("and")}{" "}
                   <button
                     type="button"
                     className="
@@ -785,7 +785,7 @@ export default function Signup() {
                     "
                     onClick={() => navigate("/privacy-policy")}
                   >
-                    Privacy Policy
+                    {t("Privacy Policy")}
                   </button>
                   .
                 </span>
@@ -893,7 +893,7 @@ export default function Signup() {
                 dark:text-gray-400
               "
             >
-              Already have an account?
+              {t("Already have an account?")}
               <button
                 onClick={(e) => {
                   e.preventDefault();

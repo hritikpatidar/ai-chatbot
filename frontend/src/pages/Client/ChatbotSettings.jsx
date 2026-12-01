@@ -391,7 +391,7 @@ export default function ClientChatbotSettings() {
               <FormInput
                 label={t("Business Name")}
                 required
-                placeholder="ABC Books"
+                placeholder={t("e.g. bookstore")}
                 error={errors.businessName?.message}
                 {...register("businessName")}
               />
@@ -557,7 +557,7 @@ export default function ClientChatbotSettings() {
               <FormInput
                 label={t("Bot Name")}
                 required
-                placeholder="ABC Books Assistant"
+                placeholder={t("e.g. bookstore assistant")}
                 error={errors.chatbot?.name?.message}
                 {...register("chatbot.name")}
               />
@@ -646,11 +646,11 @@ export default function ClientChatbotSettings() {
                     options={[
                       {
                         value: "active",
-                        label: "Active",
+                        label: t("Active"),
                       },
                       {
                         value: "inactive",
-                        label: "Inactive",
+                        label: t("Inactive"),
                       },
                     ]}
                     placeholder={t("Select status")}
@@ -681,7 +681,7 @@ export default function ClientChatbotSettings() {
                 />
 
                 <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
-                  {aiInstructions.length}/10000 characters
+                  {aiInstructions.length}/10000 {t("characters")}
                 </p>
               </div>
             </div>
@@ -716,7 +716,7 @@ export default function ClientChatbotSettings() {
                   "
                 >
                   <Plus size={15} />
-                  Add Question
+                  {t("Add Question")}
                 </button>
               )
             }
@@ -735,11 +735,11 @@ export default function ClientChatbotSettings() {
                 <MessageCircle size={25} className="mx-auto text-gray-400" />
 
                 <p className="mt-2 text-sm font-medium">
-                  No predefined questions
+                  {t("No predefined questions")}
                 </p>
 
                 <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  Add questions that customers can quickly ask.
+                  {t("Add questions that customers can quickly ask.")}
                 </p>
               </div>
             ) : (
@@ -824,7 +824,7 @@ export default function ClientChatbotSettings() {
                         )}
                         className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                       />
-                      Enabled
+                      {t("Enabled")}
                     </label>
 
                     <button
@@ -876,7 +876,7 @@ export default function ClientChatbotSettings() {
                       `}
                     >
                       <Plus size={15} />
-                      Add Question
+                      {t("Add Question")}
                     </button>
                   </div>
                 )}
@@ -954,8 +954,7 @@ export default function ClientChatbotSettings() {
               <p className="text-sm font-medium">{t("Save your changes")}</p>
 
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                Changes will immediately update your business chatbot
-                configuration.
+                {t("Changes will immediately update your business chatbot configuration.")}
               </p>
             </div>
 
@@ -1137,6 +1136,7 @@ const FormTextarea = ({ label, required, error, className = "", ...props }) => {
 //  STATUS BADGE
 
 function StatusBadge({ status }) {
+  const { t } = useLanguage();
   const active = status === "active";
 
   return (
@@ -1168,7 +1168,7 @@ function StatusBadge({ status }) {
         `}
       />
 
-      {active ? "Active" : "Inactive"}
+      {t(active ? "Active" : "Inactive")}
     </span>
   );
 }

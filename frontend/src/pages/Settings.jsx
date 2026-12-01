@@ -364,7 +364,7 @@ export default function Settings() {
                 dark:text-white
               "
             >
-              Appearance
+              {translate("Appearance")}
             </h2>
 
             <motion.div
@@ -689,7 +689,7 @@ export default function Settings() {
               dark:text-gray-600
             "
           >
-            Saviesa Infotech • AI Chatbot
+            Saviesa Infotech • {translate("AI Chatbot")}
           </p>
         </div>
       </div>

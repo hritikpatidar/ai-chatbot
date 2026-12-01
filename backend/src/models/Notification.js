@@ -60,6 +60,7 @@ const notificationSchema = new mongoose.Schema(
         "system",
         "general",
         "supportTicket",
+        "clientEnquiry",
       ],
       default: "general",
       index: true,

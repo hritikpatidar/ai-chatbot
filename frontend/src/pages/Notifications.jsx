@@ -486,7 +486,7 @@ const Notifications = () => {
                             }
                           `}
                       >
-                        {notification.title}
+                        {t(notification.title)}
                       </h3>
 
                       {!notification.isRead && (
@@ -540,7 +540,7 @@ const Notifications = () => {
                         dark:text-gray-400
                       "
                   >
-                    {notification.message}
+                    {t(notification.message)}
                   </p>
 
                   <p

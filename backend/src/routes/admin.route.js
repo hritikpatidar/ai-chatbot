@@ -22,6 +22,11 @@ import {
   updateAdminSettingsController,
 } from "../controllers/adminSetting.controller.js";
 import { searchAdminRecordsController } from "../controllers/adminSearch.controller.js";
+import {
+  deleteClientEnquiryController,
+  getClientEnquiriesController,
+  updateClientEnquiryStatusController,
+} from "../controllers/clientEnquiry.controller.js";
 
 const router = express.Router();
 const adminOnly = (req, res, next) => {
@@ -48,6 +53,24 @@ router.get("/settings", authMiddleware, adminOnly, getAdminSettingsController);
 router.patch("/settings", authMiddleware, adminOnly, updateAdminSettingsController);
 router.get("/ai-models", authMiddleware, adminOnly, getGeminiModelsController);
 router.get("/search", authMiddleware, adminOnly, searchAdminRecordsController);
+router.get(
+  "/client-enquiries",
+  authMiddleware,
+  adminOnly,
+  getClientEnquiriesController,
+);
+router.patch(
+  "/client-enquiries/:enquiryId",
+  authMiddleware,
+  adminOnly,
+  updateClientEnquiryStatusController,
+);
+router.delete(
+  "/client-enquiries/:enquiryId",
+  authMiddleware,
+  adminOnly,
+  deleteClientEnquiryController,
+);
 
 router.post(
   "/subscription-plans",

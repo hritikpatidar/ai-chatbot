@@ -674,6 +674,36 @@ export const clientSupportSchema = z.object({
     .max(10000, "Message cannot exceed 10000 characters."),
 });
 
+export const clientEnquirySchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Name must be at least 2 characters")
+    .max(100, "Name cannot exceed 100 characters"),
+  businessName: z
+    .string()
+    .trim()
+    .min(2, "Business name must be at least 2 characters")
+    .max(150, "Business name cannot exceed 150 characters"),
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid email address")
+    .max(254, "Email cannot exceed 254 characters"),
+  mobile: z
+    .string()
+    .trim()
+    .regex(
+      /^[6-9]\d{9}$/,
+      "Please enter a valid 10-digit Indian mobile number",
+    ),
+  description: z
+    .string()
+    .trim()
+    .min(10, "Description must be at least 10 characters")
+    .max(2000, "Description cannot exceed 2000 characters"),
+});
+
 export const adminSettingSchema = z.object({
   platformName: z
     .string()

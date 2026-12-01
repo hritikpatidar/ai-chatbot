@@ -522,7 +522,7 @@ const NotificationDropdown = () => {
                                 }
                               `}
                             >
-                              {notification.title}
+                              {translate(notification.title)}
                             </p>
 
                             {!notification.isRead && (
@@ -531,7 +531,7 @@ const NotificationDropdown = () => {
                           </div>
 
                           <p className="mt-1 line-clamp-2 wrap-break-word text-xs leading-5 text-gray-500 dark:text-gray-400">
-                            {notification.message}
+                            {translate(notification.message)}
                           </p>
 
                           <p className="mt-1.5 text-[11px] text-gray-400 dark:text-gray-500">

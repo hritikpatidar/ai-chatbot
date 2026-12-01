@@ -79,6 +79,7 @@ const defaultValues = {
 export default function AdminAddClientModal({
   isOpen,
   client = null,
+  initialValues = null,
   isEdit,
   onClose,
   onSuccess,
@@ -184,9 +185,24 @@ export default function AdminAddClientModal({
         },
       });
     } else {
-      reset(defaultValues);
+      reset({
+        ...defaultValues,
+        ...initialValues,
+        address: {
+          ...defaultValues.address,
+          ...initialValues?.address,
+        },
+        contact: {
+          ...defaultValues.contact,
+          ...initialValues?.contact,
+        },
+        chatbot: {
+          ...defaultValues.chatbot,
+          ...initialValues?.chatbot,
+        },
+      });
     }
-  }, [isOpen, client, reset]);
+  }, [isOpen, client, initialValues, reset]);
 
   useEffect(() => {
     setShowPassword(false);

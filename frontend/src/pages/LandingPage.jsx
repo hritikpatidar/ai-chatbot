@@ -5,10 +5,7 @@ import {
   ArrowUpRight,
   Bot,
   Check,
-  ChevronDown,
-  Globe2,
   Headphones,
-  Languages,
   Menu,
   MessageCircle,
   Moon,
@@ -26,6 +23,18 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
 import LanguageSwitcher from "../components/common/LanguageSwitcher";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { clientEnquirySchema } from "../utils/validation";
+import { submitClientEnquiryService } from "../service/Public/clientEnquiryService";
+
+const emptyLeadForm = {
+  name: "",
+  businessName: "",
+  email: "",
+  mobile: "",
+  description: "",
+};
 
 const content = {
   en: {
@@ -62,6 +71,8 @@ const content = {
     fullName: "Full Name",
     enterFullName: "Enter your full name",
     emailAddress: "Email Address",
+    businessName: "Business Name",
+    enterBusinessName: "Enter your business name",
     mobileNumber: "Mobile Number",
     enterMobile: "Enter 10 digit mobile number",
     businessRequirements: "Business / Requirements",
@@ -74,6 +85,21 @@ const content = {
     close: "Close",
     welcomeToAiva: "WELCOME TO AIVA",
     enquiryFailed: "Something went wrong. Please try again.",
+    "Name must be at least 2 characters": "Name must be at least 2 characters",
+    "Name cannot exceed 100 characters": "Name cannot exceed 100 characters",
+    "Business name must be at least 2 characters":
+      "Business name must be at least 2 characters",
+    "Business name cannot exceed 150 characters":
+      "Business name cannot exceed 150 characters",
+    "Please enter a valid email address": "Please enter a valid email address",
+    "Email cannot exceed 254 characters": "Email cannot exceed 254 characters",
+    "Please enter a valid 10-digit Indian mobile number":
+      "Please enter a valid 10-digit Indian mobile number",
+    "Description must be at least 10 characters":
+      "Please describe your requirements in at least 10 characters",
+    "Description cannot exceed 2000 characters":
+      "Description cannot exceed 2000 characters",
+    "Try again": "Try again",
     badge: "Meet your smarter AI assistant",
     h1: "Conversations that",
     h2: "move your business",
@@ -171,6 +197,8 @@ const content = {
     fullName: "पूरा नाम",
     enterFullName: "अपना पूरा नाम दर्ज करें",
     emailAddress: "ईमेल पता",
+    businessName: "व्यवसाय का नाम",
+    enterBusinessName: "अपने व्यवसाय का नाम दर्ज करें",
     mobileNumber: "मोबाइल नंबर",
     enterMobile: "10 अंकों का मोबाइल नंबर दर्ज करें",
     businessRequirements: "व्यवसाय / ज़रूरतें",
@@ -183,6 +211,21 @@ const content = {
     close: "बंद करें",
     welcomeToAiva: "AIVA में आपका स्वागत है",
     enquiryFailed: "कुछ गलत हो गया। कृपया फिर से प्रयास करें।",
+    "Name must be at least 2 characters": "नाम कम से कम 2 अक्षरों का होना चाहिए",
+    "Name cannot exceed 100 characters": "नाम 100 अक्षरों से अधिक नहीं हो सकता",
+    "Business name must be at least 2 characters":
+      "व्यवसाय का नाम कम से कम 2 अक्षरों का होना चाहिए",
+    "Business name cannot exceed 150 characters":
+      "व्यवसाय का नाम 150 अक्षरों से अधिक नहीं हो सकता",
+    "Please enter a valid email address": "कृपया सही ईमेल पता दर्ज करें",
+    "Email cannot exceed 254 characters": "ईमेल 254 अक्षरों से अधिक नहीं हो सकता",
+    "Please enter a valid 10-digit Indian mobile number":
+      "कृपया 10 अंकों का सही भारतीय मोबाइल नंबर दर्ज करें",
+    "Description must be at least 10 characters":
+      "कृपया अपनी ज़रूरत कम से कम 10 अक्षरों में बताएँ",
+    "Description cannot exceed 2000 characters":
+      "विवरण 2000 अक्षरों से अधिक नहीं हो सकता",
+    "Try again": "फिर प्रयास करें",
     badge: "आपका स्मार्ट AI असिस्टेंट",
     h1: "ऐसी बातचीत जो",
     h2: "आपके बिज़नेस को",
@@ -277,55 +320,39 @@ const featureCards = [
 export default function LandingPage() {
   const navigate = useNavigate();
   const { isDarkMode, toggleTheme } = useTheme();
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [showRoleModal, setShowRoleModal] = useState(false);
   const [selectedRole, setSelectedRole] = useState("user");
-  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#home");
   const dark = isDarkMode;
   const t = (key) =>
     content[language === "hi" ? "hi" : "en"][key] ?? content.en[key] ?? key;
-  const [leadForm, setLeadForm] = useState({
-    name: "",
-    email: "",
-    mobile: "",
-    description: "",
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(clientEnquirySchema),
+    defaultValues: emptyLeadForm,
+    mode: "onBlur",
   });
-
-  const [leadLoading, setLeadLoading] = useState(false);
   const [leadSuccess, setLeadSuccess] = useState(false);
+  const [leadError, setLeadError] = useState("");
 
-  const handleLeadSubmit = async (e) => {
-    e.preventDefault();
-
+  const handleLeadSubmit = async (values) => {
+    setLeadError("");
     try {
-      setLeadLoading(true);
-
-      const response = await fetch("/api/public/client-enquiries", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(leadForm),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to submit enquiry");
+      const response = await submitClientEnquiryService(values);
+      if (response?.data?.success !== true) {
+        throw new Error(response?.data?.message || "Failed to submit enquiry");
       }
-
       setLeadSuccess(true);
-      setLeadForm({
-        name: "",
-        email: "",
-        mobile: "",
-        description: "",
-      });
+      reset(emptyLeadForm);
     } catch (error) {
       console.error("Enquiry error:", error);
-      alert(t("enquiryFailed"));
-    } finally {
-      setLeadLoading(false);
+      setLeadError(t("enquiryFailed"));
     }
   };
 
@@ -338,27 +365,11 @@ export default function LandingPage() {
   }, [showRoleModal]);
 
   useEffect(() => {
-    if (!isProfileMenuOpen) return;
-
-    const handlePointerDown = (event) => {
-      if (!profileMenuRef.current?.contains(event.target)) {
-        setIsProfileMenuOpen(false);
-      }
-    };
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setIsProfileMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isProfileMenuOpen]);
+    if (!menuOpen) return undefined;
+    const closeMenuOnScroll = () => setMenuOpen(false);
+    window.addEventListener("scroll", closeMenuOnScroll, { passive: true });
+    return () => window.removeEventListener("scroll", closeMenuOnScroll);
+  }, [menuOpen]);
 
   const goLogin = () => {
     navigate("/login", { state: { role: selectedRole } });
@@ -381,10 +392,10 @@ export default function LandingPage() {
 
   return (
     <main
-      className={`pt-20 relative isolate min-h-screen overflow-hidden font-sans ${dark ? "bg-[#080b14] text-white" : "bg-[#f8f9ff] text-slate-900"}`}
+      className={`relative isolate min-h-screen overflow-x-clip pt-20 font-sans ${dark ? "bg-[#080b14] text-white" : "bg-[#f8f9ff] text-slate-900"}`}
     >
       <header
-        className={`px-24 fixed left-0 right-0 top-0 z-50 mx-auto flex h-17 w-full items-center justify-between border-b backdrop-blur-xl transition-colors duration-300 ${
+        className={`fixed left-0 right-0 top-0 z-50 mx-auto flex h-17 w-full items-center justify-between border-b px-4 backdrop-blur-xl transition-colors duration-300 sm:px-6 lg:px-10 xl:px-24 ${
           dark
             ? "border-white/10 bg-[#080b14]/90"
             : "border-slate-200 bg-white/90"
@@ -400,7 +411,7 @@ export default function LandingPage() {
           Aiva<span className="text-violet-500">.</span>
         </a>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <nav className="hidden items-center gap-9 md:flex">
             {navItems.map((item) => {
               const isActive = activeSection === item.href;
@@ -427,12 +438,8 @@ export default function LandingPage() {
               );
             })}
           </nav>
-          <div className="my-1 border-t border-gray-100 dark:border-white/10" />
-          <div className="px-2 py-1">
-            <LanguageSwitcher
-              className="w-full"
-              onLanguageChange={() => setIsProfileMenuOpen(false)}
-            />
+          <div className="hidden px-1 py-1 sm:block">
+            <LanguageSwitcher className="w-full" />
           </div>
           <button
             onClick={toggleTheme}
@@ -463,7 +470,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className={`absolute left-4 right-4 top-17.5 z-20 flex flex-col rounded-2xl border p-3 shadow-2xl md:hidden ${surface}`}
+            className={`fixed left-4 right-4 top-[4.5rem] z-40 flex flex-col rounded-2xl border p-3 shadow-2xl md:hidden ${surface}`}
           >
             {navItems.map((item) => (
               <a
@@ -475,6 +482,10 @@ export default function LandingPage() {
                 {item.label}
               </a>
             ))}
+            <div className="flex items-center justify-between gap-3 border-b px-3 py-3 sm:hidden">
+              <span className={`text-sm ${muted}`}>{t("language")}</span>
+              <LanguageSwitcher className="w-auto" />
+            </div>
             <button
               onClick={() => {
                 setMenuOpen(false);
@@ -894,7 +905,9 @@ export default function LandingPage() {
                     <Check size={36} className="text-emerald-500" />
                   </div>
 
-                  <h3 className="mt-5 text-xl font-bold">{t("requestSubmitted")}</h3>
+                  <h3 className="mt-5 text-xl font-bold">
+                    {t("requestSubmitted")}
+                  </h3>
 
                   <p className={`mt-2 text-sm ${muted}`}>
                     {t("leadThankYou")}
@@ -902,84 +915,181 @@ export default function LandingPage() {
 
                   <button
                     type="button"
-                    onClick={() => setLeadSuccess(false)}
+                    onClick={() => {
+                      setLeadError("");
+                      setLeadSuccess(false);
+                      reset(emptyLeadForm);
+                    }}
                     className="mt-5 text-sm font-bold text-violet-500 transition hover:text-blue-500"
                   >
                     {t("submitAnotherRequest")}
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleLeadSubmit} className="space-y-5">
+                <form
+                  noValidate
+                  onSubmit={handleSubmit(handleLeadSubmit)}
+                  className="space-y-5"
+                >
                   {/* Name + Email */}
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
+                        htmlFor="enquiry-name"
                         className={`mb-2 block text-xs font-bold ${
                           dark ? "text-slate-300" : "text-slate-700"
                         }`}
                       >
-                        {t("fullName")} <span className="text-violet-500">*</span>
+                        {t("fullName")}{" "}
+                        <span className="text-violet-500">*</span>
                       </label>
 
                       <input
+                        id="enquiry-name"
                         type="text"
-                        required
-                        minLength={2}
-                        placeholder={t("enterFullName")}
-                        value={leadForm.name}
-                        onChange={(e) =>
-                          setLeadForm({ ...leadForm, name: e.target.value })
+                        autoComplete="name"
+                        maxLength={100}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={
+                          errors.name ? "enquiry-name-error" : undefined
                         }
+                        placeholder={t("enterFullName")}
+                        {...register("name")}
                         className={`h-12 w-full rounded-xl border px-4 text-sm outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 ${
+                          errors.name
+                            ? "border-red-500"
+                            : dark
+                              ? "border-white/10"
+                              : "border-slate-200"
+                        } ${
                           dark
-                            ? "border-white/10 bg-[#090e1d] text-white placeholder:text-slate-600"
-                            : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400"
+                            ? "bg-[#090e1d] text-white placeholder:text-slate-600"
+                            : "bg-slate-50 text-slate-900 placeholder:text-slate-400"
                         }`}
                       />
+                      {errors.name && (
+                        <p
+                          id="enquiry-name-error"
+                          role="alert"
+                          className="mt-1.5 text-xs text-red-500"
+                        >
+                          {t(errors.name.message)}
+                        </p>
+                      )}
                     </div>
 
                     <div>
                       <label
+                        htmlFor="enquiry-email"
                         className={`mb-2 block text-xs font-bold ${
                           dark ? "text-slate-300" : "text-slate-700"
                         }`}
                       >
-                        {t("emailAddress")} <span className="text-violet-500">*</span>
+                        {t("emailAddress")}{" "}
+                        <span className="text-violet-500">*</span>
                       </label>
 
                       <input
+                        id="enquiry-email"
                         type="email"
-                        required
-                        placeholder="you@example.com"
-                        value={leadForm.email}
-                        onChange={(e) =>
-                          setLeadForm({ ...leadForm, email: e.target.value })
+                        autoComplete="email"
+                        maxLength={254}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={
+                          errors.email ? "enquiry-email-error" : undefined
                         }
+                        placeholder="you@example.com"
+                        {...register("email")}
                         className={`h-12 w-full rounded-xl border px-4 text-sm outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 ${
+                          errors.email
+                            ? "border-red-500"
+                            : dark
+                              ? "border-white/10"
+                              : "border-slate-200"
+                        } ${
                           dark
-                            ? "border-white/10 bg-[#090e1d] text-white placeholder:text-slate-600"
-                            : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400"
+                            ? "bg-[#090e1d] text-white placeholder:text-slate-600"
+                            : "bg-slate-50 text-slate-900 placeholder:text-slate-400"
                         }`}
                       />
+                      {errors.email && (
+                        <p
+                          id="enquiry-email-error"
+                          role="alert"
+                          className="mt-1.5 text-xs text-red-500"
+                        >
+                          {t(errors.email.message)}
+                        </p>
+                      )}
                     </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="enquiry-business-name"
+                      className={`mb-2 block text-xs font-bold ${
+                        dark ? "text-slate-300" : "text-slate-700"
+                      }`}
+                    >
+                      {t("businessName")}{" "}
+                      <span className="text-violet-500">*</span>
+                    </label>
+                    <input
+                      id="enquiry-business-name"
+                      type="text"
+                      autoComplete="organization"
+                      maxLength={150}
+                      aria-invalid={Boolean(errors.businessName)}
+                      aria-describedby={
+                        errors.businessName
+                          ? "enquiry-business-name-error"
+                          : undefined
+                      }
+                      placeholder={t("enterBusinessName")}
+                      {...register("businessName")}
+                      className={`h-12 w-full rounded-xl border px-4 text-sm outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 ${
+                        errors.businessName
+                          ? "border-red-500"
+                          : dark
+                            ? "border-white/10"
+                            : "border-slate-200"
+                      } ${
+                        dark
+                          ? "bg-[#090e1d] text-white placeholder:text-slate-600"
+                          : "bg-slate-50 text-slate-900 placeholder:text-slate-400"
+                      }`}
+                    />
+                    {errors.businessName && (
+                      <p
+                        id="enquiry-business-name-error"
+                        role="alert"
+                        className="mt-1.5 text-xs text-red-500"
+                      >
+                        {t(errors.businessName.message)}
+                      </p>
+                    )}
                   </div>
 
                   {/* Mobile */}
                   <div>
                     <label
+                      htmlFor="enquiry-mobile"
                       className={`mb-2 block text-xs font-bold ${
                         dark ? "text-slate-300" : "text-slate-700"
                       }`}
                     >
-                      {t("mobileNumber")} <span className="text-violet-500">*</span>
+                      {t("mobileNumber")}{" "}
+                      <span className="text-violet-500">*</span>
                     </label>
 
                     <div
                       className={`flex h-12 overflow-hidden rounded-xl border transition focus-within:border-violet-500 focus-within:ring-4 focus-within:ring-violet-500/10 ${
-                        dark
-                          ? "border-white/10 bg-[#090e1d]"
-                          : "border-slate-200 bg-slate-50"
-                      }`}
+                        errors.mobile
+                          ? "border-red-500"
+                          : dark
+                            ? "border-white/10"
+                            : "border-slate-200"
+                      } ${dark ? "bg-[#090e1d]" : "bg-slate-50"}`}
                     >
                       <span
                         className={`flex items-center border-r px-4 text-sm ${
@@ -992,21 +1102,17 @@ export default function LandingPage() {
                       </span>
 
                       <input
+                        id="enquiry-mobile"
                         type="tel"
-                        required
                         inputMode="numeric"
-                        pattern="[0-9]{10}"
                         maxLength={10}
-                        placeholder={t("enterMobile")}
-                        value={leadForm.mobile}
-                        onChange={(e) =>
-                          setLeadForm({
-                            ...leadForm,
-                            mobile: e.target.value
-                              .replace(/\D/g, "")
-                              .slice(0, 10),
-                          })
+                        autoComplete="tel-national"
+                        aria-invalid={Boolean(errors.mobile)}
+                        aria-describedby={
+                          errors.mobile ? "enquiry-mobile-error" : undefined
                         }
+                        placeholder={t("enterMobile")}
+                        {...register("mobile")}
                         className={`h-full min-w-0 flex-1 bg-transparent px-4 text-sm outline-none ${
                           dark
                             ? "text-white placeholder:text-slate-600"
@@ -1014,11 +1120,21 @@ export default function LandingPage() {
                         }`}
                       />
                     </div>
+                    {errors.mobile && (
+                      <p
+                        id="enquiry-mobile-error"
+                        role="alert"
+                        className="mt-1.5 text-xs text-red-500"
+                      >
+                        {t(errors.mobile.message)}
+                      </p>
+                    )}
                   </div>
 
                   {/* Description */}
                   <div>
                     <label
+                      htmlFor="enquiry-description"
                       className={`mb-2 block text-xs font-bold ${
                         dark ? "text-slate-300" : "text-slate-700"
                       }`}
@@ -1028,33 +1144,57 @@ export default function LandingPage() {
                     </label>
 
                     <textarea
-                      required
-                      minLength={10}
+                      id="enquiry-description"
+                      maxLength={2000}
                       rows={5}
-                      placeholder={t("describeBusiness")}
-                      value={leadForm.description}
-                      onChange={(e) =>
-                        setLeadForm({
-                          ...leadForm,
-                          description: e.target.value,
-                        })
+                      aria-invalid={Boolean(errors.description)}
+                      aria-describedby={
+                        errors.description
+                          ? "enquiry-description-error"
+                          : undefined
                       }
+                      placeholder={t("describeBusiness")}
+                      {...register("description")}
                       className={`w-full resize-none rounded-xl border p-4 text-sm leading-6 outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 ${
+                        errors.description
+                          ? "border-red-500"
+                          : dark
+                            ? "border-white/10"
+                            : "border-slate-200"
+                      } ${
                         dark
-                          ? "border-white/10 bg-[#090e1d] text-white placeholder:text-slate-600"
-                          : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400"
+                          ? "bg-[#090e1d] text-white placeholder:text-slate-600"
+                          : "bg-slate-50 text-slate-900 placeholder:text-slate-400"
                       }`}
                     />
+                    {errors.description && (
+                      <p
+                        id="enquiry-description-error"
+                        role="alert"
+                        className="mt-1.5 text-xs text-red-500"
+                      >
+                        {t(errors.description.message)}
+                      </p>
+                    )}
                   </div>
+
+                  {leadError && (
+                    <p
+                      role="alert"
+                      className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-300"
+                    >
+                      {leadError}
+                    </p>
+                  )}
 
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    disabled={leadLoading}
+                    disabled={isSubmitting}
                     className="group flex h-13 w-full items-center justify-center gap-3 rounded-xl bg-linear-to-r from-violet-600 via-indigo-600 to-blue-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-500/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-violet-500/30 disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    {leadLoading ? t("submitting") : t("getMyChatbot")}
-                    {!leadLoading && (
+                    {isSubmitting ? t("submitting") : t("getMyChatbot")}
+                    {!isSubmitting && (
                       <ArrowRight
                         size={18}
                         className="transition-transform group-hover:translate-x-1"

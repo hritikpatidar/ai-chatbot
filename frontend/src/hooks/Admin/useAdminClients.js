@@ -11,9 +11,11 @@ export const useAdminClients = ({
   limit = 10,
   search = "",
   status = "",
+  enabled = true,
 } = {}) => {
   const clientsQuery = useQuery({
     queryKey: ["adminClients", page, limit, search, status],
+    enabled,
 
     queryFn: async () => {
       const response = await getAdminClientsService({

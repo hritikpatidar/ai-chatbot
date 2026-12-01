@@ -75,6 +75,8 @@ const sharedComponents = {
   "Client Key": "क्लाइंट कुंजी",
   "Client created successfully": "क्लाइंट सफलतापूर्वक बनाया गया",
   "Client updated successfully": "क्लाइंट सफलतापूर्वक अपडेट किया गया",
+  "New client enquiry": "नई क्लाइंट पूछताछ",
+  "A new client request has been submitted.": "क्लाइंट बनने का नया अनुरोध प्राप्त हुआ है।",
   Clients: "क्लाइंट",
   Close: "बंद करें",
   "Close notifications": "सूचनाएँ बंद करें",

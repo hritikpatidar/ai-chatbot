@@ -336,7 +336,7 @@ export default function LandingPage() {
   } = useForm({
     resolver: zodResolver(clientEnquirySchema),
     defaultValues: emptyLeadForm,
-    mode: "onBlur",
+    mode: "onChange",
   });
   const [leadSuccess, setLeadSuccess] = useState(false);
   const [leadError, setLeadError] = useState("");

@@ -53,6 +53,7 @@ const subscriptionSchema = new mongoose.Schema(
         "incomplete",
         "incomplete_expired",
         "paused",
+        "expired",
       ],
       default: "active",
       index: true,

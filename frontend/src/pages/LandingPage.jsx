@@ -470,7 +470,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className={`fixed left-4 right-4 top-[4.5rem] z-40 flex flex-col rounded-2xl border p-3 shadow-2xl md:hidden ${surface}`}
+            className={`fixed left-4 right-4 top-18 z-40 flex flex-col rounded-2xl border p-3 shadow-2xl md:hidden ${surface}`}
           >
             {navItems.map((item) => (
               <a

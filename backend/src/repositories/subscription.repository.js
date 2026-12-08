@@ -159,7 +159,7 @@ export const findExpiredSubscriptions = async () => {
       $lte: new Date(),
     },
     status: {
-      $nin: ["expired", "canceled"],
+      $ne: "expired",
     },
     expiryEmailSent: false,
   })

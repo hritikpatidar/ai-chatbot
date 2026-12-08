@@ -1,9 +1,11 @@
 import transporter from "../config/mail.js";
 import env from "../config/env.js";
-import { findExpiredSubscriptions, markSubscriptionExpired, updateSubscriptionById } from "../repositories/subscription.repository.js";
+import {
+    findExpiredSubscriptions,
+    markSubscriptionExpired,
+} from "../repositories/subscription.repository.js";
 import { subscriptionExpiredEmailTemplate } from "../helpers/emailTemplate.js";
 import { updateClientById } from "../repositories/client.repository.js";
-import { findClientUserFcmTokenByClientId } from "../repositories/user.repository.js";
 import {
     createAndSendNotification,
     notifyAdminOfClientEvent,
@@ -17,8 +19,8 @@ export const processExpiredSubscriptions = async () => {
             const client = subscription.clientId;
             const userId = subscription.userId;
 
-            if (!userId?.email) {
-                console.log(`⚠️ Email not found for subscription ${subscription._id}`);
+            if (!client?._id) {
+                console.error(`Client not found for subscription ${subscription._id}`);
                 continue;
             }
 
@@ -35,11 +37,7 @@ export const processExpiredSubscriptions = async () => {
                     : "N/A";
 
 
-            await markSubscriptionExpired(
-                subscription._id
-            );
-
-            const clientId = client._id
+            const clientId = client._id;
             await updateClientById(clientId, {
                 active_plan: null,
                 current_plan_id: null,
@@ -51,26 +49,7 @@ export const processExpiredSubscriptions = async () => {
                 clientId
             });
 
-            await updateSubscriptionById(subscription._id, {
-                status: "expired",
-                expiryEmailSent: true,
-            });
-
-            const emailTemplate = subscriptionExpiredEmailTemplate({
-                fullName: userId.fullName,
-                businessName: client.businessName,
-                planName: subscription.planId?.name,
-                expiredDate,
-            });
-
-            const info = await transporter.sendMail({
-                from: `"AI Chatbot" <${env.MAIL_USER}>`,
-                to: userId.email,
-                subject: emailTemplate.subject,
-                html: emailTemplate.html,
-            });
-
-            await createAndSendNotification({
+            const clientNotification = await createAndSendNotification({
                 type: "subscription",
                 clientId: clientId,
                 title: "Subscription Expired",
@@ -83,6 +62,36 @@ export const processExpiredSubscriptions = async () => {
                     expiryDate: null,
                 },
             });
+            if (!clientNotification.success || clientNotification.count < 1) {
+                throw new Error("Client subscription expiry notification failed");
+            }
+
+            await markSubscriptionExpired(subscription._id);
+
+            if (userId?.email) {
+                try {
+                    const emailTemplate = subscriptionExpiredEmailTemplate({
+                        fullName: userId.fullName,
+                        businessName: client.businessName,
+                        planName: subscription.planId?.name,
+                        expiredDate,
+                    });
+
+                    await transporter.sendMail({
+                        from: `"AI Chatbot" <${env.MAIL_USER}>`,
+                        to: userId.email,
+                        subject: emailTemplate.subject,
+                        html: emailTemplate.html,
+                    });
+                } catch (emailError) {
+                    console.error(
+                        `❌ Failed to send expiry email for subscription ${subscription._id}`,
+                        emailError,
+                    );
+                }
+            } else {
+                console.warn(`⚠️ Email not found for subscription ${subscription._id}`);
+            }
 
             const adminNotification = await notifyAdminOfClientEvent({
                 clientId,

@@ -73,7 +73,7 @@ const clientScreens = {
   "Are you sure you want to permanently delete your administrator account? This action cannot be undone.":
     "क्या आप वाकई अपना एडमिन खाता स्थायी रूप से हटाना चाहते हैं? इस कार्रवाई को वापस नहीं किया जा सकता।",
   "Deleting...": "हटाया जा रहा है...",
-  "AI Chatbot Client Panel": "AI चैटबॉट क्लाइंट पैनल",
+  "SI Assistant Client Panel": "SI Assistant क्लाइंट पैनल",
   "Total Conversations": "कुल बातचीत",
   "Unique Users": "अलग-अलग उपयोगकर्ता",
   "Avg. Response Time": "औसत जवाब का समय",

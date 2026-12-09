@@ -16,7 +16,7 @@ import accountScreens from "../context/translations/accountScreens";
 const projectsData = [
   {
     id: 1,
-    name: "AI Chatbot",
+    name: "SI Assistant",
     description: "MERN based conversational AI assistant.",
     files: 18,
     members: 3,

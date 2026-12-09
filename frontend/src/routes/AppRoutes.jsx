@@ -129,11 +129,11 @@ export default function AppRoutes() {
           {/* PRIVATE USER ROUTES */}
           <Route element={<PrivateRoute allowedRoles={["user"]} />}>
             <Route element={<DashboardLayout />}>
-              <Route path="/library" element={<Library />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/settings" element={<Settings />} />
-              <Route path="/security" element={<Security />} />
+              <Route path="/user/library" element={<Library />} />
+              <Route path="/user/projects" element={<Projects />} />
+              <Route path="/user/profile" element={<Profile />} />
+              <Route path="/user/settings" element={<Settings />} />
+              <Route path="/user/security" element={<Security />} />
             </Route>
           </Route>
 

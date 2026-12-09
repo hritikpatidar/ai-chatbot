@@ -69,7 +69,7 @@ export const processSubscriptionExpiryReminders = async () => {
                 });
 
             await transporter.sendMail({
-                from: `"AI Chatbot" <${env.MAIL_USER}>`,
+                from: `"SI Assistant" <${env.MAIL_USER}>`,
                 to: user.email,
                 subject: emailTemplate.subject,
                 html: emailTemplate.html,

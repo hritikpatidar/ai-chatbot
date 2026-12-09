@@ -21,7 +21,7 @@ const translations = {
   ...accountScreens,
   ...otherComponents,
   "Admin Panel": "एडमिन पैनल",
-  "AI Chatbot": "एआई चैटबॉट",
+  "SI Assistant": "SI Assistant",
   "Admin Dashboard": "एडमिन डैशबोर्ड",
   "Manage your chatbot platform": "अपने चैटबॉट प्लेटफ़ॉर्म को प्रबंधित करें",
   "Client Panel": "क्लाइंट पैनल",
@@ -75,7 +75,6 @@ const translations = {
   "No Gemini models are available for this API key.":
     "इस API कुंजी के लिए कोई Gemini मॉडल उपलब्ध नहीं है।",
   "{model} (saved)": "{model} (सेव किया गया)",
-  "SI Assistant": "SI सहायक",
   "No FAQs found": "कोई FAQ नहीं मिला",
   "Add your first frequently asked question to help your customers.":
     "अपने ग्राहकों की मदद के लिए पहला अक्सर पूछा जाने वाला प्रश्न जोड़ें।",

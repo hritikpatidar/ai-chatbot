@@ -46,7 +46,7 @@ const NotFound = () => {
         <div className="order-2 text-center lg:order-1 lg:text-left">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-300">
             <Sparkles size={16} />
-            {translate("AI Chatbot Navigation")}
+            {translate("SI Assistant Navigation")}
           </div>
 
           <h1 className="text-7xl font-black tracking-tighter sm:text-8xl md:text-9xl">

@@ -1,7 +1,7 @@
 import env from "../config/env.js";
 import EmailJob from "../models/EmailJob.js";
 
-const fromAddress = env.MAIL_FROM || `"AI Chatbot" <${env.MAIL_USER}>`;
+const fromAddress = env.MAIL_FROM || `"SI Assistant" <${env.MAIL_USER}>`;
 
 export const enqueueEmail = async ({
   to,

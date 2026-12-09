@@ -47,7 +47,7 @@ export const createAITicketService = async ({
     });
 
     const info = await transporter.sendMail({
-      from: `"AI Chatbot" <${env.MAIL_USER}>`,
+      from: `"SI Assistant" <${env.MAIL_USER}>`,
       to: ticket?.guestKeyId?.email,
       subject: emailTemplate.subject,
       html: emailTemplate.html,
@@ -125,7 +125,7 @@ export const updateClientTicketService = async ({
 
     try {
       const info = await transporter.sendMail({
-        from: `"AI Chatbot" <${env.MAIL_USER}>`,
+        from: `"SI Assistant" <${env.MAIL_USER}>`,
         to: updatedTicket.guestKeyId.email,
         subject: emailTemplate.subject,
         html: emailTemplate.html,

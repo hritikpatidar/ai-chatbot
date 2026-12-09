@@ -46,7 +46,7 @@ const content = {
     becomeClient: "Become a Client",
     toggleTheme: "Toggle theme",
     toggleMenu: "Toggle menu",
-    aiChatbot: "AI Chatbot",
+    aiChatbot: "SI Assistant",
     today: "TODAY",
     aiPowered: "AI powered",
     alwaysAvailable: "Always available",
@@ -78,12 +78,12 @@ const content = {
     businessRequirements: "Business / Requirements",
     describeBusiness: "Tell us about your business and what type of AI chatbot you want...",
     submitting: "Submitting...",
-    getMyChatbot: "Get My AI Chatbot",
+    getMyChatbot: "Get My SI Assistant",
     informationSafe: "Your information is safe and secure.",
     allRightsReserved: "All rights reserved.",
     madeForBetterConversations: "Made for better conversations",
     close: "Close",
-    welcomeToAIChatbot: "WELCOME TO AI CHATBOT",
+    welcomeToAIChatbot: "WELCOME TO SI ASSISTANT",
     enquiryFailed: "Something went wrong. Please try again.",
     "Name must be at least 2 characters": "Name must be at least 2 characters",
     "Name cannot exceed 100 characters": "Name cannot exceed 100 characters",
@@ -172,7 +172,7 @@ const content = {
     becomeClient: "क्लाइंट बनें",
     toggleTheme: "थीम बदलें",
     toggleMenu: "मेनू बदलें",
-    aiChatbot: "AI चैटबॉट",
+    aiChatbot: "SI Assistant",
     today: "आज",
     aiPowered: "AI द्वारा संचालित",
     alwaysAvailable: "हमेशा उपलब्ध",
@@ -204,12 +204,12 @@ const content = {
     businessRequirements: "व्यवसाय / ज़रूरतें",
     describeBusiness: "अपने व्यवसाय और इच्छित AI चैटबॉट के बारे में बताएँ...",
     submitting: "भेजा जा रहा है...",
-    getMyChatbot: "मेरा AI चैटबॉट पाएँ",
+    getMyChatbot: "मेरा SI Assistant पाएँ",
     informationSafe: "आपकी जानकारी सुरक्षित है।",
     allRightsReserved: "सर्वाधिकार सुरक्षित।",
     madeForBetterConversations: "बेहतर बातचीत के लिए बनाया गया",
     close: "बंद करें",
-    welcomeToAIChatbot: "AI Chatbot में आपका स्वागत है",
+    welcomeToAIChatbot: "SI Assistant में आपका स्वागत है",
     enquiryFailed: "कुछ गलत हो गया। कृपया फिर से प्रयास करें।",
     "Name must be at least 2 characters": "नाम कम से कम 2 अक्षरों का होना चाहिए",
     "Name cannot exceed 100 characters": "नाम 100 अक्षरों से अधिक नहीं हो सकता",
@@ -408,7 +408,7 @@ export default function LandingPage() {
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-violet-500 to-sky-400 text-white shadow-lg shadow-violet-500/30">
             <Bot size={22} />
           </span>
-          AI Chatbot<span className="text-violet-500">.</span>
+          SI Assistant<span className="text-violet-500">.</span>
         </a>
 
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
@@ -1264,7 +1264,7 @@ export default function LandingPage() {
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-violet-500 to-sky-400 text-white">
                 <Bot size={22} />
               </span>
-              AI Chatbot<span className="text-violet-500">.</span>
+              SI Assistant<span className="text-violet-500">.</span>
             </a>
             <p className={`mt-4 max-w-55 text-xs leading-6 ${muted}`}>
               {t("footerText")}
@@ -1313,7 +1313,7 @@ export default function LandingPage() {
           className={`mx-auto flex w-[min(1160px,calc(100%-40px))] flex-col gap-3 border-t py-5 text-[10px] sm:flex-row sm:items-center sm:justify-between ${dark ? "border-white/10 text-slate-500" : "border-slate-200 text-slate-500"}`}
         >
           <span>
-            © {new Date().getFullYear()} AI Chatbot. {t("allRightsReserved")}
+            © {new Date().getFullYear()} SI Assistant. {t("allRightsReserved")}
           </span>
           <span className="flex items-center gap-2">
             {t("madeForBetterConversations")}{" "}

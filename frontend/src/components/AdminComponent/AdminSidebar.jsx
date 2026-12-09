@@ -164,7 +164,7 @@ export default function AdminSidebar({
                     dark:text-white
                   "
                 >
-                  {t("AI Chatbot")}
+                  {t("SI Assistant")}
                 </h1>
 
                 <p

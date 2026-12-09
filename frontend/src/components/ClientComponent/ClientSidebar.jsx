@@ -174,7 +174,7 @@ export default function ClientSidebar({ mobileOpen, setMobileOpen }) {
               <Bot size={21} />
             </div>
             <div>
-              <h1 className="text-sm font-semibold">{t("AI Chatbot")}</h1>
+              <h1 className="text-sm font-semibold">{t("SI Assistant")}</h1>
               <p className="text-[11px] text-gray-500 dark:text-gray-400">
                 {t("Client Panel")}
               </p>

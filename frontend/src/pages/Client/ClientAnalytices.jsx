@@ -1146,7 +1146,7 @@ export default function Analytics() {
 
         {/* Footer */}
         {/* <footer className="flex flex-wrap items-center justify-between gap-2 pb-2 text-xs text-gray-400">
-          <span>AI Chatbot Analytics</span>
+          <span>SI Assistant Analytics</span>
           <span className="inline-flex items-center gap-1.5">
             <Activity size={13} />
             Performance overview

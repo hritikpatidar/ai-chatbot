@@ -4,7 +4,7 @@
   // ============================================================
 
   if (window.__AI_CHATBOT_WIDGET_LOADED__) {
-    console.warn("AI Chatbot: Widget already loaded.");
+    console.warn("SI Assistant: Widget already loaded.");
     return;
   }
 
@@ -17,7 +17,7 @@
   const script = document.currentScript;
 
   if (!script) {
-    console.error("AI Chatbot: Unable to find current script.");
+    console.error("SI Assistant: Unable to find current script.");
     return;
   }
 
@@ -28,7 +28,7 @@
   const clientId = script.getAttribute("data-client-id");
 
   if (!clientId) {
-    console.error("AI Chatbot: data-client-id is required.");
+    console.error("SI Assistant: data-client-id is required.");
     return;
   }
 
@@ -729,7 +729,7 @@
     `${CHATBOT_URL}/user/?clientKey=${encodeURIComponent(clientId)}`;
 
   iframe.title =
-    "AI Chatbot";
+    "SI Assistant";
 
   iframe.setAttribute(
     "allow",

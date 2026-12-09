@@ -173,7 +173,7 @@ const accountScreens = {
   "1 week ago": "1 सप्ताह पहले",
   "Organize your AI workspaces and files.":
     "अपने एआई कार्यस्थलों और फ़ाइलों को व्यवस्थित करें।",
-  "AI Chatbot": "एआई चैटबॉट",
+  "SI Assistant": "SI Assistant",
   "Portfolio Website": "पोर्टफ़ोलियो वेबसाइट",
   "Invoice Generator": "इनवॉइस जनरेटर",
   "Blog CMS": "ब्लॉग CMS",

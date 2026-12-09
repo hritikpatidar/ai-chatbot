@@ -31,7 +31,7 @@ const sharedComponents = {
   "Address Line 1": "पते की पंक्ति 1",
   "Address Line 2": "पते की पंक्ति 2",
   "AI Assistant": "एआई सहायक",
-  "AI Chatbot Navigation": "एआई चैटबॉट नेविगेशन",
+  "SI Assistant Navigation": "SI Assistant नेविगेशन",
   "AI Instructions": "एआई निर्देश",
   "AI universe?": "एआई ब्रह्मांड में?",
   "Alternate Phone": "वैकल्पिक फ़ोन",

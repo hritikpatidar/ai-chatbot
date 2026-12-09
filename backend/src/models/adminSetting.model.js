@@ -14,7 +14,7 @@ const platformSettingSchema = new mongoose.Schema(
     // General Settings
     platformName: {
       type: String,
-      default: "AI Chatbot",
+      default: "SI Assistant",
       trim: true,
       maxlength: 100,
     },

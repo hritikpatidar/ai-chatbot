@@ -15,7 +15,7 @@ export const otpEmailTemplate = (otp) => {
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-      <title>AI Chatbot - OTP Verification</title>
+      <title>SI Assistant - OTP Verification</title>
     </head>
 
     <body style="
@@ -47,7 +47,7 @@ export const otpEmailTemplate = (otp) => {
             color: #ffffff;
             font-size: 28px;
           ">
-            AI Chatbot
+            SI Assistant
           </h1>
 
           <p style="
@@ -176,7 +176,7 @@ export const otpEmailTemplate = (otp) => {
             line-height: 1.6;
           ">
             Regards,<br />
-            <strong>AI Chatbot Team</strong>
+            <strong>SI Assistant Team</strong>
           </p>
 
         </div>
@@ -227,7 +227,7 @@ export const clientWelcomeEmailTemplate = ({
   const chatbotWebsiteUrl = "https://my-ai-chatbot-project.vercel.app/";
 
   return {
-    subject: `Welcome to AI Chatbot - ${businessName}`,
+    subject: `Welcome to SI Assistant - ${businessName}`,
 
     html: `
       <!DOCTYPE html>
@@ -236,7 +236,7 @@ export const clientWelcomeEmailTemplate = ({
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>Welcome to AI Chatbot</title>
+        <title>Welcome to SI Assistant</title>
       </head>
 
       <body style="
@@ -268,7 +268,7 @@ export const clientWelcomeEmailTemplate = ({
               color: #ffffff;
               font-size: 28px;
             ">
-              AI Chatbot
+              SI Assistant
             </h1>
 
             <p style="
@@ -297,7 +297,7 @@ export const clientWelcomeEmailTemplate = ({
               font-size: 16px;
               line-height: 1.7;
             ">
-              Your AI Chatbot client account for
+              Your SI Assistant client account for
               <strong>${escapeHtml(businessName)}</strong>
               has been successfully created.
             </p>
@@ -346,7 +346,7 @@ export const clientWelcomeEmailTemplate = ({
             </div>
 
 
-            <!-- AI Chatbot Website -->
+            <!-- SI Assistant Website -->
             <div style="
               margin: 25px 0;
               padding: 22px;
@@ -360,7 +360,7 @@ export const clientWelcomeEmailTemplate = ({
                 color: #111827;
                 font-size: 18px;
               ">
-                🌐 AI Chatbot Dashboard
+                🌐 SI Assistant Dashboard
               </h3>
 
               <p style="
@@ -368,7 +368,7 @@ export const clientWelcomeEmailTemplate = ({
                 line-height: 1.6;
                 margin-bottom: 18px;
               ">
-                You can access the AI Chatbot platform using the
+                You can access the SI Assistant platform using the
                 button below.
               </p>
 
@@ -386,7 +386,7 @@ export const clientWelcomeEmailTemplate = ({
                   font-weight: bold;
                 "
               >
-                Open AI Chatbot
+                Open SI Assistant
               </a>
 
               <p style="
@@ -416,7 +416,7 @@ export const clientWelcomeEmailTemplate = ({
                 color: #111827;
                 font-size: 18px;
               ">
-                🤖 Add AI Chatbot to Your Website
+                🤖 Add SI Assistant to Your Website
               </h3>
 
               <p style="
@@ -493,7 +493,7 @@ export const clientWelcomeEmailTemplate = ({
               ">
 
                 <li>
-                  Login to your AI Chatbot dashboard.
+                  Login to your SI Assistant dashboard.
                 </li>
 
                 <li>
@@ -571,7 +571,7 @@ export const clientWelcomeEmailTemplate = ({
               margin-bottom: 0;
             ">
               Regards,<br />
-              <strong>AI Chatbot Team</strong>
+              <strong>SI Assistant Team</strong>
             </p>
 
           </div>
@@ -682,7 +682,7 @@ export const ticketCreatedEmailTemplate = ({
                 font-size: 28px;
               "
             >
-              AI Chatbot
+              SI Assistant
             </h1>
 
             <p
@@ -912,7 +912,7 @@ export const ticketCreatedEmailTemplate = ({
               "
             >
               Regards,<br />
-              <strong>AI Chatbot Support Team</strong>
+              <strong>SI Assistant Support Team</strong>
             </p>
 
           </div>
@@ -1017,7 +1017,7 @@ export const ticketStatusUpdateEmailTemplate = ({
                 font-size: 28px;
               "
             >
-              AI Chatbot
+              SI Assistant
             </h1>
 
             <p
@@ -1169,7 +1169,7 @@ export const ticketStatusUpdateEmailTemplate = ({
               "
             >
               Regards,<br />
-              <strong>AI Chatbot Support Team</strong>
+              <strong>SI Assistant Support Team</strong>
             </p>
 
           </div>
@@ -1219,7 +1219,7 @@ export const subscriptionPurchaseEmailTemplate = ({
   invoicePdf,
 }) => {
   return {
-    subject: `Subscription Activated - ${planName} | AI Chatbot`,
+    subject: `Subscription Activated - ${planName} | SI Assistant`,
 
     html: `
       <!DOCTYPE html>
@@ -1272,7 +1272,7 @@ export const subscriptionPurchaseEmailTemplate = ({
                 font-size: 28px;
               "
             >
-              AI Chatbot
+              SI Assistant
             </h1>
 
             <p
@@ -1306,9 +1306,9 @@ export const subscriptionPurchaseEmailTemplate = ({
                 line-height: 1.7;
               "
             >
-              Your AI Chatbot subscription has been successfully
+              Your SI Assistant subscription has been successfully
               activated.
-              Thank you for choosing AI Chatbot for your business.
+              Thank you for choosing SI Assistant for your business.
             </p>
 
             <!-- Success Message -->
@@ -1498,7 +1498,7 @@ export const subscriptionPurchaseEmailTemplate = ({
               >
 
                 <li>
-                  Login to your AI Chatbot dashboard.
+                  Login to your SI Assistant dashboard.
                 </li>
 
                 <li>
@@ -1534,7 +1534,7 @@ export const subscriptionPurchaseEmailTemplate = ({
               "
             >
               Regards,<br />
-              <strong>AI Chatbot Team</strong>
+              <strong>SI Assistant Team</strong>
             </p>
 
           </div>
@@ -1593,7 +1593,7 @@ export const subscriptionPlanChangedEmailTemplate = ({
   const changeIcon = isUpgrade ? "🚀" : "🔄";
 
   return {
-    subject: `${changeTitle} - ${newPlanName} | AI Chatbot`,
+    subject: `${changeTitle} - ${newPlanName} | SI Assistant`,
 
     html: `
       <!DOCTYPE html>
@@ -1643,7 +1643,7 @@ export const subscriptionPlanChangedEmailTemplate = ({
                 font-size: 28px;
               "
             >
-              AI Chatbot
+              SI Assistant
             </h1>
 
             <p
@@ -1676,7 +1676,7 @@ export const subscriptionPlanChangedEmailTemplate = ({
                 line-height: 1.7;
               "
             >
-              Your AI Chatbot subscription plan has been successfully
+              Your SI Assistant subscription plan has been successfully
               changed.
             </p>
 
@@ -1924,7 +1924,7 @@ export const subscriptionPlanChangedEmailTemplate = ({
                 "
               >
                 ${isUpgrade
-        ? "Your new plan features are now available. You can continue using your AI Chatbot with the upgraded limits and features."
+        ? "Your new plan features are now available. You can continue using your SI Assistant with the upgraded limits and features."
         : "Your subscription has been moved to the new plan. Your account will continue according to the features and limits of the selected plan."
       }
               </p>
@@ -1948,7 +1948,7 @@ export const subscriptionPlanChangedEmailTemplate = ({
               "
             >
               Regards,<br />
-              <strong>AI Chatbot Team</strong>
+              <strong>SI Assistant Team</strong>
             </p>
 
           </div>
@@ -1996,7 +1996,7 @@ export const subscriptionCancellationEmailTemplate = ({
   billingInterval = "Monthly",
 }) => {
   return {
-    subject: `Subscription Cancelled - ${planName} | AI Chatbot`,
+    subject: `Subscription Cancelled - ${planName} | SI Assistant`,
 
     html: `
       <!DOCTYPE html>
@@ -2049,7 +2049,7 @@ export const subscriptionCancellationEmailTemplate = ({
                 font-size: 28px;
               "
             >
-              AI Chatbot
+              SI Assistant
             </h1>
 
             <p
@@ -2083,7 +2083,7 @@ export const subscriptionCancellationEmailTemplate = ({
                 line-height: 1.7;
               "
             >
-              We're confirming that your AI Chatbot subscription
+              We're confirming that your SI Assistant subscription
               has been successfully cancelled.
             </p>
 
@@ -2266,7 +2266,7 @@ export const subscriptionCancellationEmailTemplate = ({
                   color: #4b5563;
                 "
               >
-                You can subscribe to a new AI Chatbot plan anytime
+                You can subscribe to a new SI Assistant plan anytime
                 from your dashboard.
               </p>
 
@@ -2290,7 +2290,7 @@ export const subscriptionCancellationEmailTemplate = ({
               "
             >
               Regards,<br />
-              <strong>AI Chatbot Team</strong>
+              <strong>SI Assistant Team</strong>
             </p>
 
           </div>
@@ -2334,7 +2334,7 @@ export const subscriptionExpiredEmailTemplate = ({
   expiredDate,
 }) => {
   return {
-    subject: `Your AI Chatbot Subscription Has Expired`,
+    subject: `Your SI Assistant Subscription Has Expired`,
 
     html: `
       <!DOCTYPE html>
@@ -2388,7 +2388,7 @@ export const subscriptionExpiredEmailTemplate = ({
                 font-size: 28px;
               "
             >
-              AI Chatbot
+              SI Assistant
             </h1>
 
             <p
@@ -2422,7 +2422,7 @@ export const subscriptionExpiredEmailTemplate = ({
                 line-height: 1.7;
               "
             >
-              Your AI Chatbot subscription has expired.
+              Your SI Assistant subscription has expired.
             </p>
 
             <!-- Expired -->
@@ -2527,7 +2527,7 @@ export const subscriptionExpiredEmailTemplate = ({
                 "
               >
                 You can purchase a new subscription from your
-                AI Chatbot dashboard and continue using our
+                SI Assistant dashboard and continue using our
                 services.
               </p>
 
@@ -2550,7 +2550,7 @@ export const subscriptionExpiredEmailTemplate = ({
               "
             >
               Regards,<br />
-              <strong>AI Chatbot Team</strong>
+              <strong>SI Assistant Team</strong>
             </p>
 
           </div>
@@ -2596,7 +2596,7 @@ export const subscriptionExpiryReminderEmailTemplate = ({
     "https://my-ai-chatbot-project.vercel.app/client/subscription";
 
   return {
-    subject: "Reminder: Your AI Chatbot Subscription Expires in 1 Days",
+    subject: "Reminder: Your SI Assistant Subscription Expires in 1 Days",
 
     html: `
   < !DOCTYPE html >
@@ -2635,7 +2635,7 @@ export const subscriptionExpiryReminderEmailTemplate = ({
               color: #ffffff;
               font-size: 28px;
             ">
-              AI Chatbot
+              SI Assistant
             </h1>
 
             <p style="
@@ -2662,7 +2662,7 @@ export const subscriptionExpiryReminderEmailTemplate = ({
               font-size: 16px;
               line-height: 1.7;
             ">
-              We wanted to remind you that your AI Chatbot
+              We wanted to remind you that your SI Assistant
               subscription is expiring in <strong>2 days</strong>.
               Renew your plan in advance to continue enjoying
               our services without interruption.
@@ -2760,7 +2760,7 @@ export const subscriptionExpiryReminderEmailTemplate = ({
                 margin-bottom: 22px;
               ">
                 Renew your subscription today and continue
-                using your AI Chatbot services seamlessly.
+                using your SI Assistant services seamlessly.
               </p>
 
               <a
@@ -2803,7 +2803,7 @@ export const subscriptionExpiryReminderEmailTemplate = ({
               line-height: 1.7;
             ">
               Regards,<br />
-              <strong>AI Chatbot Team</strong>
+              <strong>SI Assistant Team</strong>
             </p>
 
           </div>
@@ -2861,7 +2861,7 @@ const emailLayout = ({ heading, subtitle, content }) => ({
       <body style="margin:0;padding:0;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;color:#333">
         <div style="max-width:700px;margin:30px auto;background:#fff;border-radius:12px;overflow:hidden">
           <div style="background:#111827;padding:28px;text-align:center">
-            <h1 style="margin:0;color:#fff;font-size:27px">AI Chatbot</h1>
+            <h1 style="margin:0;color:#fff;font-size:27px">SI Assistant</h1>
             <p style="margin:10px 0 0;color:#d1d5db;font-size:14px">
               ${escapeHtml(subtitle)}
             </p>
@@ -2870,12 +2870,12 @@ const emailLayout = ({ heading, subtitle, content }) => ({
             <h2 style="margin-top:0;color:#111827">${escapeHtml(heading)}</h2>
             ${content}
             <p style="margin-top:30px;line-height:1.7">
-              Regards,<br /><strong>AI Chatbot Team</strong>
+              Regards,<br /><strong>SI Assistant Team</strong>
             </p>
           </div>
           <div style="background:#f9fafb;padding:18px;text-align:center;border-top:1px solid #e5e7eb">
             <p style="margin:0;font-size:12px;color:#6b7280">
-              AI Chatbot Support
+              SI Assistant Support
             </p>
           </div>
         </div>

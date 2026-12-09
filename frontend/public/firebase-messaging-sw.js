@@ -14,7 +14,7 @@ firebase.initializeApp(firebaseConfig);
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
-  const title = payload?.data?.title || "AI Chatbot";
+  const title = payload?.data?.title || "SI Assistant";
   const body = payload?.data?.message || "";
   const image = payload?.data?.image || null;
   const route = payload?.data?.webRoute || "/";

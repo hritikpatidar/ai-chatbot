@@ -605,7 +605,7 @@ export default function ClientSettings() {
 
       <div className="py-6 text-center">
         <p className="text-xs text-gray-400 dark:text-gray-500">
-          {translate("AI Chatbot Client Panel")}
+          {translate("SI Assistant Client Panel")}
         </p>
       </div>
     </div>

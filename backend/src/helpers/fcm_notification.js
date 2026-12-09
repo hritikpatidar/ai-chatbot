@@ -47,7 +47,7 @@ const sendNotification = async (token, notificationData) => {
                 notification: {
                     title:
                         notificationData.title ||
-                        "AI Chatbot",
+                        "SI Assistant",
                     body:
                         notificationData.message ||
                         "",

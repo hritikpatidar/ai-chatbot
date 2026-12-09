@@ -689,7 +689,7 @@ export default function Settings() {
               dark:text-gray-600
             "
           >
-            Saviesa Infotech • {translate("AI Chatbot")}
+            Saviesa Infotech • {translate("SI Assistant")}
           </p>
         </div>
       </div>

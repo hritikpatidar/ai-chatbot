@@ -32,7 +32,7 @@ export const sendClientWelcomeEmail = async ({
     });
 
     const info = await transporter.sendMail({
-      from: `"AI Chatbot" <${env.MAIL_USER}>`,
+      from: `"SI Assistant" <${env.MAIL_USER}>`,
       to: email,
       subject: emailTemplate.subject,
       html: emailTemplate.html,

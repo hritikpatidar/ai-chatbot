@@ -1,6 +1,6 @@
-# 🤖 AI Chatbot
+# 🤖 SI Assistant
 
-## 👋 Hello, Namaste! Welcome to AI Chatbot! 🚀
+## 👋 Hello, Namaste! Welcome to SI Assistant! 🚀
 
 **Your intelligent AI companion is here.**
 ---
@@ -898,7 +898,7 @@ The current project contains separate `frontend` and `backend` applications insi
 
 Project:
 
-**AI Chatbot**
+**SI Assistant**
 
 ---
 
@@ -910,7 +910,7 @@ Current project version:
 1.0.0
 ```
 
-Backend package metadata currently identifies the project as `ai-chatbot-backend` version `1.0.0`. fileciteturn0file0L1339-L1377
+Backend package metadata currently identifies the project as `si-assistant-backend` version `1.0.0`. fileciteturn0file0L1339-L1377
 
 ---
 

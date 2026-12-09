@@ -83,7 +83,7 @@ const content = {
     allRightsReserved: "All rights reserved.",
     madeForBetterConversations: "Made for better conversations",
     close: "Close",
-    welcomeToAiva: "WELCOME TO AIVA",
+    welcomeToAIChatbot: "WELCOME TO AI CHATBOT",
     enquiryFailed: "Something went wrong. Please try again.",
     "Name must be at least 2 characters": "Name must be at least 2 characters",
     "Name cannot exceed 100 characters": "Name cannot exceed 100 characters",
@@ -209,7 +209,7 @@ const content = {
     allRightsReserved: "सर्वाधिकार सुरक्षित।",
     madeForBetterConversations: "बेहतर बातचीत के लिए बनाया गया",
     close: "बंद करें",
-    welcomeToAiva: "AIVA में आपका स्वागत है",
+    welcomeToAIChatbot: "AI Chatbot में आपका स्वागत है",
     enquiryFailed: "कुछ गलत हो गया। कृपया फिर से प्रयास करें।",
     "Name must be at least 2 characters": "नाम कम से कम 2 अक्षरों का होना चाहिए",
     "Name cannot exceed 100 characters": "नाम 100 अक्षरों से अधिक नहीं हो सकता",
@@ -408,7 +408,7 @@ export default function LandingPage() {
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-violet-500 to-sky-400 text-white shadow-lg shadow-violet-500/30">
             <Bot size={22} />
           </span>
-          Aiva<span className="text-violet-500">.</span>
+          AI Chatbot<span className="text-violet-500">.</span>
         </a>
 
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
@@ -1264,7 +1264,7 @@ export default function LandingPage() {
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-violet-500 to-sky-400 text-white">
                 <Bot size={22} />
               </span>
-              Aiva<span className="text-violet-500">.</span>
+              AI Chatbot<span className="text-violet-500">.</span>
             </a>
             <p className={`mt-4 max-w-55 text-xs leading-6 ${muted}`}>
               {t("footerText")}
@@ -1313,7 +1313,7 @@ export default function LandingPage() {
           className={`mx-auto flex w-[min(1160px,calc(100%-40px))] flex-col gap-3 border-t py-5 text-[10px] sm:flex-row sm:items-center sm:justify-between ${dark ? "border-white/10 text-slate-500" : "border-slate-200 text-slate-500"}`}
         >
           <span>
-            © {new Date().getFullYear()} Aiva AI. {t("allRightsReserved")}
+            © {new Date().getFullYear()} AI Chatbot. {t("allRightsReserved")}
           </span>
           <span className="flex items-center gap-2">
             {t("madeForBetterConversations")}{" "}
@@ -1354,7 +1354,7 @@ export default function LandingPage() {
                 <Bot size={26} />
               </div>
               <p className="text-center text-[10px] font-extrabold uppercase tracking-[2px] text-violet-500">
-                {t("welcomeToAiva")}
+                {t("welcomeToAIChatbot")}
               </p>
               <h2
                 id="role-modal-title"

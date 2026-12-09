@@ -1,4 +1,4 @@
-import { ChevronDown, LogOut, Share2, Sun, Moon } from "lucide-react";
+import { ChevronDown, LogOut, Share2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -8,11 +8,10 @@ import { isLogin } from "../../utils/Auth";
 import profile from "../../assets/profile1.jpg";
 import { useSocket } from "../../context/SocketContext";
 import { handleLogout } from "../../utils/logout";
-import { useTheme } from "../../context/ThemeContext";
-import { motion, AnimatePresence } from "framer-motion";
 import { getImageUrl } from "../../utils/imageUrl";
 import ConfirmModal from "../ClientComponent/ConfirmModal";
 import LanguageSwitcher from "../common/LanguageSwitcher";
+import ThemeToggleButton from "../common/ThemeToggleButton";
 import { useLanguage } from "../../context/LanguageContext";
 
 const ChatHeader = () => {
@@ -31,7 +30,6 @@ const ChatHeader = () => {
   );
 
   const { isConnected, isClientChatbot } = useSocket();
-  const { isDarkMode, toggleTheme } = useTheme();
   const { t } = useLanguage();
 
   useEffect(() => {
@@ -137,96 +135,7 @@ const ChatHeader = () => {
 
       <div className="flex shrink-0 items-center gap-2">
         <LanguageSwitcher />
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={
-            t(isDarkMode ? "Switch to light mode" : "Switch to dark mode")
-          }
-          title={t(isDarkMode ? "Switch to light mode" : "Switch to dark mode")}
-          className="
-            group
-            flex
-            h-9
-            w-9
-            items-center
-            justify-center
-            rounded-xl
-            border
-            border-gray-200
-            bg-white
-            text-gray-600
-            shadow-sm
-            transition-all
-            duration-200
-            hover:border-blue-400
-            hover:bg-blue-50
-            hover:text-blue-600
-            hover:shadow-md
-            dark:border-white/10
-            dark:bg-[#171b23]
-            dark:text-gray-300
-            dark:hover:border-blue-500/60
-            dark:hover:bg-[#1d2432]
-            dark:hover:text-blue-400
-          "
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            {isDarkMode ? (
-              <motion.span
-                key="sun"
-                initial={{
-                  opacity: 0,
-                  rotate: -90,
-                  scale: 0.5,
-                }}
-                animate={{
-                  opacity: 1,
-                  rotate: 0,
-                  scale: 1,
-                }}
-                exit={{
-                  opacity: 0,
-                  rotate: 90,
-                  scale: 0.5,
-                }}
-                transition={{
-                  duration: 0.25,
-                  ease: "easeOut",
-                }}
-                className="flex items-center justify-center"
-              >
-                <Sun size={17} />
-              </motion.span>
-            ) : (
-              <motion.span
-                key="moon"
-                initial={{
-                  opacity: 0,
-                  rotate: 90,
-                  scale: 0.5,
-                }}
-                animate={{
-                  opacity: 1,
-                  rotate: 0,
-                  scale: 1,
-                }}
-                exit={{
-                  opacity: 0,
-                  rotate: -90,
-                  scale: 0.5,
-                }}
-                transition={{
-                  duration: 0.25,
-                  ease: "easeOut",
-                }}
-                className="flex items-center justify-center"
-              >
-                <Moon size={17} />
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </button>
+        <ThemeToggleButton />
         {conversationId && (
           <button
             type="button"

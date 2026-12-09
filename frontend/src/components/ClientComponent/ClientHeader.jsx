@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import { Menu, Sun, Moon, User } from "lucide-react";
+import { Menu, User } from "lucide-react";
 
-import { useTheme } from "../../context/ThemeContext";
 import profile from "../../assets/profile1.jpg";
 import { getImageUrl } from "../../utils/imageUrl";
 import NotificationDropdown from "../common/NotificationDropdown";
 import LanguageSwitcher from "../common/LanguageSwitcher";
+import ThemeToggleButton from "../common/ThemeToggleButton";
 import { useLanguage } from "../../context/LanguageContext";
 
 export default function ClientHeader({ onMenuClick }) {
@@ -18,7 +18,6 @@ export default function ClientHeader({ onMenuClick }) {
   const { client } = useSelector(
     (state) => state?.ClientReducer?.clientSlice || {},
   );
-  const { isDarkMode, toggleTheme } = useTheme();
   const { t } = useLanguage();
 
   useEffect(() => {
@@ -177,21 +176,10 @@ export default function ClientHeader({ onMenuClick }) {
               <p className="mb-2 px-1 text-xs font-semibold text-gray-500 dark:text-gray-400">
                 {t("Appearance")}
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  toggleTheme();
-                  setIsProfileMenuOpen(false);
-                }}
-                className="
-                  flex w-full items-center gap-3 rounded-lg px-3 py-2.5
-                  text-left text-sm text-gray-700 hover:bg-gray-100
-                  dark:text-gray-200 dark:hover:bg-white/5
-                "
-              >
-                {isDarkMode ? <Sun size={17} /> : <Moon size={17} />}
-                {t(isDarkMode ? "Switch to light mode" : "Switch to dark mode")}
-              </button>
+              <ThemeToggleButton
+                variant="menu"
+                onToggle={() => setIsProfileMenuOpen(false)}
+              />
               <div className="my-3 border-t border-gray-200 dark:border-white/10" />
               <p className="mb-2 px-1 text-xs font-semibold text-gray-500 dark:text-gray-400">
                 {t("Language")}

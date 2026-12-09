@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Menu,
-  Sun,
-  Moon,
   Search,
   ChevronDown,
   LogOut,
@@ -15,13 +13,13 @@ import {
   LoaderCircle,
   X,
 } from "lucide-react";
-import { useTheme } from "../../context/ThemeContext";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { handleLogout } from "../../utils/logout";
 import NotificationDropdown from "../common/NotificationDropdown";
 import ConfirmModal from "../ClientComponent/ConfirmModal";
 import LanguageSwitcher from "../common/LanguageSwitcher";
+import ThemeToggleButton from "../common/ThemeToggleButton";
 import { useLanguage } from "../../context/LanguageContext";
 import { useAdminGlobalSearch } from "../../hooks/Admin/useAdminGlobalSearch";
 
@@ -36,7 +34,6 @@ const searchResultTypes = {
 export default function AdminHeader({ onMenuClick, collapsed }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { isDarkMode, toggleTheme } = useTheme();
   const { t } = useLanguage();
   const [isLogoutLoading, setIsLogoutLoading] = useState(false);
   const [logOutModalOpen, setLogOutModalOpen] = useState(false);
@@ -597,21 +594,10 @@ export default function AdminHeader({ onMenuClick, collapsed }) {
                 <p className="px-3 pt-2.5 text-[10px] font-semibold uppercase tracking-wide text-gray-400">
                   {t("Appearance")}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    toggleTheme();
-                    setIsProfileOpen(false);
-                  }}
-                  className="
-                    mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2.5
-                    text-xs text-gray-600 hover:bg-gray-100
-                    dark:text-gray-300 dark:hover:bg-white/5
-                  "
-                >
-                  {isDarkMode ? <Sun size={15} /> : <Moon size={15} />}
-                  {t(isDarkMode ? "Switch to light mode" : "Switch to dark mode")}
-                </button>
+                <ThemeToggleButton
+                  variant="menu"
+                  onToggle={() => setIsProfileOpen(false)}
+                />
 
                 <div className="my-1 border-t border-gray-100 dark:border-white/10" />
                 <p className="px-3 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-gray-400">

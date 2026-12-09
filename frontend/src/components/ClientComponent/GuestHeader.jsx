@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { Menu, X, LogIn, MessageCircle, Moon, Sun, Bot } from "lucide-react";
-import { useTheme } from "../../context/ThemeContext";
+import { Menu, X, LogIn, MessageCircle, Bot } from "lucide-react";
 import { useSelector } from "react-redux";
 import LanguageSwitcher from "../common/LanguageSwitcher";
+import ThemeToggleButton from "../common/ThemeToggleButton";
 import { useLanguage } from "../../context/LanguageContext";
 
 export default function GuestHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { isDarkMode, toggleTheme } = useTheme();
   const { t } = useLanguage();
   const { logo, setLogo } = useState("");
   const {
@@ -148,32 +147,7 @@ export default function GuestHeader() {
         <div className="hidden items-center gap-2 sm:flex">
           <LanguageSwitcher />
           {/* Theme */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="
-            flex
-            h-9
-            w-9
-            items-center
-            justify-center
-            rounded-lg
-            border
-            border-gray-200
-            bg-white
-            text-gray-600
-            transition
-            hover:border-blue-500
-            hover:text-blue-600
-            dark:border-white/10
-            dark:bg-[#171b23]
-            dark:text-gray-300
-            dark:hover:text-blue-400
-          "
-            title={t(isDarkMode ? "Switch to light mode" : "Switch to dark mode")}
-          >
-            {isDarkMode ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
+          <ThemeToggleButton />
 
           {/* Login */}
           {/* <button
@@ -210,26 +184,7 @@ export default function GuestHeader() {
         <div className="flex items-center gap-1 sm:hidden">
           <LanguageSwitcher />
           {/* Theme */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={t("Toggle theme")}
-            className="
-              flex
-              h-9
-              w-9
-              items-center
-              justify-center
-              rounded-xl
-              text-gray-600
-              transition
-              hover:bg-gray-100
-              dark:text-gray-300
-              dark:hover:bg-white/5
-            "
-          >
-            {isDarkMode ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
+          <ThemeToggleButton />
 
           {/* Menu */}
           {/* <button

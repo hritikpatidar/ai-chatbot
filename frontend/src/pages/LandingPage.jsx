@@ -8,9 +8,7 @@ import {
   Headphones,
   Menu,
   MessageCircle,
-  Moon,
   Sparkles,
-  Sun,
   UserRound,
   Users,
   WandSparkles,
@@ -23,6 +21,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
 import LanguageSwitcher from "../components/common/LanguageSwitcher";
+import ThemeToggleButton from "../components/common/ThemeToggleButton";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { clientEnquirySchema } from "../utils/validation";
@@ -319,7 +318,7 @@ const featureCards = [
 
 export default function LandingPage() {
   const navigate = useNavigate();
-  const { isDarkMode, toggleTheme } = useTheme();
+  const { isDarkMode } = useTheme();
   const { language } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [showRoleModal, setShowRoleModal] = useState(false);
@@ -441,13 +440,7 @@ export default function LandingPage() {
           <div className="hidden px-1 py-1 sm:block">
             <LanguageSwitcher className="w-full" />
           </div>
-          <button
-            onClick={toggleTheme}
-            aria-label={t("toggleTheme")}
-            className={`grid h-10 w-10 place-items-center rounded-xl border transition hover:-translate-y-0.5 hover:border-violet-400 ${surface}`}
-          >
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+          <ThemeToggleButton />
           <button
             onClick={() => setShowRoleModal(true)}
             className="hidden h-10 items-center gap-2 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 px-4 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition hover:-translate-y-0.5 sm:flex"

@@ -1,5 +1,4 @@
 import {
-  ChevronLeft,
   ShieldCheck,
   Database,
   Eye,
@@ -8,7 +7,6 @@ import {
   Mail,
 } from "lucide-react";
 
-import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 
 const sections = [
@@ -51,7 +49,6 @@ const sections = [
 ];
 
 export default function PrivacyPolicy() {
-  const navigate = useNavigate();
   const { language, t } = useLanguage();
   const lastUpdated = new Intl.DateTimeFormat(
     language === "hi" ? "hi-IN" : "en-US",
@@ -84,26 +81,6 @@ export default function PrivacyPolicy() {
       {/* Main Content */}
 
       <div className="relative z-10 mx-auto max-w-5xl px-5 py-10">
-        {/* Header */}
-
-        <button
-          onClick={() => navigate(-1)}
-          className="
-            mb-5
-            inline-flex
-            items-center
-            gap-2
-            text-gray-500
-            transition
-            hover:text-gray-900
-            dark:text-gray-400
-            dark:hover:text-white
-          "
-        >
-          <ChevronLeft size={18} />
-          {t("Back")}
-        </button>
-
         <div className="mb-10">
           <h1
             className="

@@ -14,8 +14,9 @@
 //   return <Outlet />;
 // };
 
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import PublicLayout from "../layouts/PublicLayout";
 
 export const PublicRoute = () => {
   const { token, profileDetails } = useSelector(
@@ -27,7 +28,7 @@ export const PublicRoute = () => {
 
   // User authenticated nahi hai
   if (!isAuthenticated) {
-    return <Outlet />;
+    return <PublicLayout />;
   }
 
   const userRole = profileDetails?.role;
@@ -41,7 +42,7 @@ export const PublicRoute = () => {
   }
 
   if (userRole === "user") {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/user" replace />;
   }
 
   if (userRole === "admin") {

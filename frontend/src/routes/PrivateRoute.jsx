@@ -29,7 +29,7 @@ export const PrivateRoute = ({ allowedRoles = [] }) => {
     }
 
     if (userRole === "user") {
-      return <Navigate to="/" replace />;
+      return <Navigate to="/user" replace />;
     }
 
     if (userRole === "admin") {

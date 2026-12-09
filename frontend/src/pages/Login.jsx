@@ -25,7 +25,6 @@ import {
 import toast from "react-hot-toast";
 import { loginSchema } from "../utils/validation";
 import { generateToken } from "../firebase";
-import LanguageSwitcher from "../components/common/LanguageSwitcher";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function Login() {
@@ -111,7 +110,8 @@ export default function Login() {
     <div
       className="
         relative
-        min-h-screen
+        min-h-0
+        lg:min-h-screen
         overflow-hidden
         bg-gray-50
         text-gray-900
@@ -121,9 +121,6 @@ export default function Login() {
         dark:text-white
       "
     >
-      <div className="absolute right-4 top-4 z-20">
-        <LanguageSwitcher />
-      </div>
       {/* Background */}
       {/* <AnimatedBackground /> */}
 
@@ -136,7 +133,8 @@ export default function Login() {
           z-10
           mx-auto
           flex
-          min-h-screen
+          min-h-0
+          lg:min-h-screen
           max-w-7xl
         "
       >
@@ -350,7 +348,8 @@ export default function Login() {
             items-center
             justify-center
             px-5
-            py-6
+            py-4
+            lg:py-6
             lg:w-120
             xl:w-175
           "

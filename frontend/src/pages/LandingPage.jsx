@@ -1,27 +1,22 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
   Bot,
   Check,
   Headphones,
-  Menu,
   MessageCircle,
   Sparkles,
-  UserRound,
   Users,
   WandSparkles,
-  X,
   Zap,
   ShieldCheck,
   BrainCircuit,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
-import LanguageSwitcher from "../components/common/LanguageSwitcher";
-import ThemeToggleButton from "../components/common/ThemeToggleButton";
+import { usePublicLayout } from "../layouts/PublicLayoutContext";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { clientEnquirySchema } from "../utils/validation";
@@ -317,13 +312,9 @@ const featureCards = [
 ];
 
 export default function LandingPage() {
-  const navigate = useNavigate();
+  const { openRoleModal } = usePublicLayout();
   const { isDarkMode } = useTheme();
   const { language } = useLanguage();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [showRoleModal, setShowRoleModal] = useState(false);
-  const [selectedRole, setSelectedRole] = useState("user");
-  const [activeSection, setActiveSection] = useState("#home");
   const dark = isDarkMode;
   const t = (key) =>
     content[language === "hi" ? "hi" : "en"][key] ?? content.en[key] ?? key;
@@ -355,34 +346,6 @@ export default function LandingPage() {
     }
   };
 
-  useEffect(() => {
-    if (!showRoleModal) return undefined;
-    const onKeyDown = (event) =>
-      event.key === "Escape" && setShowRoleModal(false);
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [showRoleModal]);
-
-  useEffect(() => {
-    if (!menuOpen) return undefined;
-    const closeMenuOnScroll = () => setMenuOpen(false);
-    window.addEventListener("scroll", closeMenuOnScroll, { passive: true });
-    return () => window.removeEventListener("scroll", closeMenuOnScroll);
-  }, [menuOpen]);
-
-  const goLogin = () => {
-    navigate("/login", { state: { role: selectedRole } });
-    setShowRoleModal(false);
-  };
-
-  const navItems = [
-    { label: t("home"), href: "#home" },
-    { label: t("features"), href: "#features" },
-    { label: t("how"), href: "#how-it-works" },
-    { label: t("why"), href: "#why-us" },
-    { label: t("becomeClient"), href: "#become-client" },
-  ];
-
   const surface = dark
     ? "bg-[#101525]/90 border-white/10"
     : "bg-white/90 border-slate-200";
@@ -391,107 +354,8 @@ export default function LandingPage() {
 
   return (
     <main
-      className={`relative isolate min-h-screen overflow-x-clip pt-20 font-sans ${dark ? "bg-[#080b14] text-white" : "bg-[#f8f9ff] text-slate-900"}`}
+      className={`relative isolate min-h-screen overflow-x-clip font-sans ${dark ? "bg-[#080b14] text-white" : "bg-[#f8f9ff] text-slate-900"}`}
     >
-      <header
-        className={`fixed left-0 right-0 top-0 z-50 mx-auto flex h-17 w-full items-center justify-between border-b px-4 backdrop-blur-xl transition-colors duration-300 sm:px-6 lg:px-10 xl:px-24 ${
-          dark
-            ? "border-white/10 bg-[#080b14]/90"
-            : "border-slate-200 bg-white/90"
-        }`}
-      >
-        <a
-          href="#home"
-          className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight"
-        >
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-violet-500 to-sky-400 text-white shadow-lg shadow-violet-500/30">
-            <Bot size={22} />
-          </span>
-          SI Assistant<span className="text-violet-500">.</span>
-        </a>
-
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <nav className="hidden items-center gap-9 md:flex">
-            {navItems.map((item) => {
-              const isActive = activeSection === item.href;
-
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setActiveSection(item.href)}
-                  className={`relative py-2 text-sm font-semibold transition-all duration-300 ${
-                    isActive
-                      ? "text-violet-500"
-                      : `${muted} hover:text-violet-500`
-                  }`}
-                >
-                  {item.label}
-
-                  <span
-                    className={`absolute -bottom-1 left-0 h-0.5 rounded-full bg-linear-to-r from-violet-500 to-blue-500 transition-all duration-300 ${
-                      isActive ? "w-full" : "w-0"
-                    }`}
-                  />
-                </a>
-              );
-            })}
-          </nav>
-          <div className="hidden px-1 py-1 sm:block">
-            <LanguageSwitcher className="w-full" />
-          </div>
-          <ThemeToggleButton />
-          <button
-            onClick={() => setShowRoleModal(true)}
-            className="hidden h-10 items-center gap-2 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 px-4 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition hover:-translate-y-0.5 sm:flex"
-          >
-            {t("login")} <ArrowUpRight size={16} />
-          </button>
-          <button
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={t("toggleMenu")}
-            className={`grid h-10 w-10 place-items-center rounded-xl border md:hidden ${surface}`}
-          >
-            {menuOpen ? <X size={19} /> : <Menu size={19} />}
-          </button>
-        </div>
-      </header>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.nav
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            className={`fixed left-4 right-4 top-18 z-40 flex flex-col rounded-2xl border p-3 shadow-2xl md:hidden ${surface}`}
-          >
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className={`border-b px-3 py-3 text-sm last:border-0 ${dark ? "border-white/10" : "border-slate-100"}`}
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="flex items-center justify-between gap-3 border-b px-3 py-3 sm:hidden">
-              <span className={`text-sm ${muted}`}>{t("language")}</span>
-              <LanguageSwitcher className="w-auto" />
-            </div>
-            <button
-              onClick={() => {
-                setMenuOpen(false);
-                setShowRoleModal(true);
-              }}
-              className="flex items-center justify-between px-3 py-3 text-left text-sm font-bold text-violet-500"
-            >
-              {t("login")} <ArrowRight size={16} />
-            </button>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-
       <section
         id="home"
         className="scroll-mt-16 mx-auto grid min-h-152.5 w-[min(1160px,calc(100%-40px))] items-center gap-12 py-16 lg:grid-cols-2 lg:py-20"
@@ -519,7 +383,7 @@ export default function LandingPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button
-              onClick={() => setShowRoleModal(true)}
+              onClick={openRoleModal}
               className="inline-flex h-12 items-center gap-3 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 px-6 text-sm font-bold text-white shadow-xl shadow-violet-500/25 transition hover:-translate-y-1 hover:shadow-violet-500/40"
             >
               {t("start")} <ArrowRight size={18} />
@@ -788,7 +652,7 @@ export default function LandingPage() {
               ))}
             </ul>
             <button
-              onClick={() => setShowRoleModal(true)}
+              onClick={openRoleModal}
               className="inline-flex h-12 items-center gap-3 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 px-6 text-sm font-bold text-white shadow-lg shadow-violet-500/20"
             >
               {t("start")} <ArrowRight size={18} />
@@ -1235,7 +1099,7 @@ export default function LandingPage() {
               {t("ctaText")}
             </p>
             <button
-              onClick={() => setShowRoleModal(true)}
+              onClick={openRoleModal}
               className="mt-7 inline-flex h-12 items-center gap-3 rounded-xl bg-white px-6 text-sm font-extrabold text-indigo-950 transition hover:-translate-y-1"
             >
               {t("cta")} <ArrowRight size={18} />
@@ -1244,177 +1108,6 @@ export default function LandingPage() {
         </div>
       </section> */}
 
-      <footer
-        className={`border-t ${dark ? "border-white/10" : "border-slate-200"}`}
-      >
-        <div className="mx-auto grid w-[min(1160px,calc(100%-40px))] gap-9 py-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <a
-              href="#home"
-              className="flex items-center gap-2.5 text-2xl font-extrabold"
-            >
-              {" "}
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-linear-to-br from-violet-500 to-sky-400 text-white">
-                <Bot size={22} />
-              </span>
-              SI Assistant<span className="text-violet-500">.</span>
-            </a>
-            <p className={`mt-4 max-w-55 text-xs leading-6 ${muted}`}>
-              {t("footerText")}
-            </p>
-          </div>
-          <div className="flex flex-col items-start gap-3">
-            <strong className="mb-1 text-xs">{t("product")}</strong>
-            <a href="#features" className={`text-xs ${muted}`}>
-              {t("features")}
-            </a>
-            <a href="#how-it-works" className={`text-xs ${muted}`}>
-              {t("how")}
-            </a>
-          </div>
-          <div className="flex flex-col items-start gap-3">
-            <strong className="mb-1 text-xs">{t("company")}</strong>
-            <a href="#why-us" className={`text-xs ${muted}`}>
-              {t("why")}
-            </a>
-            <button
-              onClick={() => setShowRoleModal(true)}
-              className={`text-xs ${muted}`}
-            >
-              {t("login")}
-            </button>
-          </div>
-          <div className="flex flex-col items-start gap-3">
-            <strong className="mb-1 text-xs">{t("legal")}</strong>
-
-            <Link
-              to="/privacy-policy"
-              className={`text-xs ${muted} transition-colors hover:text-blue-500`}
-            >
-              {t("Privacy Policy")}
-            </Link>
-
-            <Link
-              to="/terms-and-conditions"
-              className={`text-xs ${muted} transition-colors hover:text-blue-500`}
-            >
-              {t("Terms & Conditions")}
-            </Link>
-          </div>
-        </div>
-        <div
-          className={`mx-auto flex w-[min(1160px,calc(100%-40px))] flex-col gap-3 border-t py-5 text-[10px] sm:flex-row sm:items-center sm:justify-between ${dark ? "border-white/10 text-slate-500" : "border-slate-200 text-slate-500"}`}
-        >
-          <span>
-            © {new Date().getFullYear()} SI Assistant. {t("allRightsReserved")}
-          </span>
-          <span className="flex items-center gap-2">
-            {t("madeForBetterConversations")}{" "}
-            <Sparkles size={13} className="text-violet-500" />
-          </span>
-        </div>
-      </footer>
-
-      <AnimatePresence>
-        {showRoleModal && (
-          <motion.div
-            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-slate-950/75 p-4 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onMouseDown={(e) =>
-              e.target === e.currentTarget && setShowRoleModal(false)
-            }
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="role-modal-title"
-              initial={{ opacity: 0, y: 22, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 15, scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 300, damping: 26 }}
-              className={`relative w-full max-w-110 rounded-3xl border p-7 shadow-2xl sm:p-8 ${dark ? "border-white/10 bg-[#111626] text-white" : "border-slate-200 bg-white text-slate-900"}`}
-            >
-              <button
-                onClick={() => setShowRoleModal(false)}
-                aria-label={t("close")}
-                className={`absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-xl border ${dark ? "border-white/10 text-slate-400" : "border-slate-200 text-slate-500"}`}
-              >
-                <X size={18} />
-              </button>
-              <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-linear-to-br from-violet-500 to-sky-400 text-white shadow-lg shadow-violet-500/30">
-                <Bot size={26} />
-              </div>
-              <p className="text-center text-[10px] font-extrabold uppercase tracking-[2px] text-violet-500">
-                {t("welcomeToAIChatbot")}
-              </p>
-              <h2
-                id="role-modal-title"
-                className="mt-2 text-center text-xl font-extrabold"
-              >
-                {t("roleTitle")}
-              </h2>
-              <p className={`mb-6 mt-2 text-center text-xs ${muted}`}>
-                {t("roleSub")}
-              </p>
-              <div className="space-y-3">
-                {[
-                  {
-                    role: "user",
-                    icon: UserRound,
-                    title: t("user"),
-                    desc: t("userDesc"),
-                  },
-                  {
-                    role: "client",
-                    icon: Users,
-                    title: t("client"),
-                    desc: t("clientDesc"),
-                  },
-                ].map(({ role, icon: Icon, title, desc }) => (
-                  <button
-                    key={role}
-                    onClick={() => setSelectedRole(role)}
-                    className={`flex w-full items-center gap-3 rounded-2xl border p-4 text-left transition ${selectedRole === role ? "border-violet-500 bg-violet-500/10 ring-2 ring-violet-500/10" : dark ? "border-white/10 bg-white/3" : "border-slate-200 bg-slate-50"}`}
-                  >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-500">
-                      <Icon size={22} />
-                    </span>
-                    <span className="flex-1">
-                      <strong className="block text-sm">{title}</strong>
-                      <small
-                        className={`mt-1 block text-[10px] leading-5 ${muted}`}
-                      >
-                        {desc}
-                      </small>
-                    </span>
-                    <span
-                      className={`grid h-4.5 w-4.5 place-items-center rounded-full border ${selectedRole === role ? "border-violet-500" : dark ? "border-slate-500" : "border-slate-400"}`}
-                    >
-                      {selectedRole === role && (
-                        <i className="h-2 w-2 rounded-full bg-violet-500" />
-                      )}
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <button
-                onClick={goLogin}
-                className="mt-6 flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 text-sm font-bold text-white shadow-lg shadow-violet-500/20"
-              >
-                {t("continue")} <ArrowRight size={18} />
-              </button>
-              <button
-                onClick={() => setShowRoleModal(false)}
-                className={`mt-3 w-full py-2 text-xs ${muted}`}
-              >
-                {t("cancel")}
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </main>
   );
 }

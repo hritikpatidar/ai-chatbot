@@ -28,6 +28,7 @@ const OTPVerification = lazy(() => import("../pages/OTPVerification"));
 const ResetPassword = lazy(() => import("../pages/ResetPassword"));
 const TermsConditions = lazy(() => import("../pages/TermsConditions"));
 const PrivacyPolicy = lazy(() => import("../pages/PrivacyPolicy"));
+const Support = lazy(() => import("../pages/Support"));
 
 // Chat Pages
 // Public + Private
@@ -107,6 +108,7 @@ export default function AppRoutes() {
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/terms-and-conditions" element={<TermsConditions />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/support" element={<Support />} />
           </Route>
 
           {/* =========================================

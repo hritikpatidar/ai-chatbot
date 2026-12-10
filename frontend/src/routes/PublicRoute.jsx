@@ -14,11 +14,12 @@
 //   return <Outlet />;
 // };
 
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import PublicLayout from "../layouts/PublicLayout";
 
 export const PublicRoute = () => {
+  const location = useLocation();
   const { token, profileDetails } = useSelector(
     (state) => state?.authReducer?.AuthSlice,
   );
@@ -28,6 +29,10 @@ export const PublicRoute = () => {
 
   // User authenticated nahi hai
   if (!isAuthenticated) {
+    return <PublicLayout />;
+  }
+
+  if (location.pathname === "/support") {
     return <PublicLayout />;
   }
 

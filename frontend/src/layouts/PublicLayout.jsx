@@ -24,6 +24,7 @@ const publicLabels = {
     how: "How it works",
     why: "Why us",
     becomeClient: "Become a Client",
+    support: "Support",
     login: "Log in",
     toggleMenu: "Toggle menu",
     footerText: "Smarter conversations. Stronger connections.",
@@ -50,6 +51,7 @@ const publicLabels = {
     how: "कैसे काम करता है",
     why: "हम क्यों",
     becomeClient: "क्लाइंट बनें",
+    support: "सपोर्ट",
     login: "लॉग इन",
     toggleMenu: "मेनू बदलें",
     footerText: "स्मार्ट बातचीत। मजबूत रिश्ते।",
@@ -80,11 +82,8 @@ export default function PublicLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showRoleModal, setShowRoleModal] = useState(false);
   const [selectedRole, setSelectedRole] = useState("user");
-  const [selectedActiveSection, setSelectedActiveSection] = useState("#home");
   const activeSection =
-    location.pathname === "/" && location.hash
-      ? location.hash
-      : selectedActiveSection;
+    location.pathname === "/" ? location.hash || "#home" : null;
   const dark = isDarkMode;
   const muted = dark ? "text-slate-400" : "text-slate-600";
   const surface = dark
@@ -99,6 +98,7 @@ export default function PublicLayout() {
     { key: "how", href: "#how-it-works" },
     { key: "why", href: "#why-us" },
     { key: "becomeClient", href: "#become-client" },
+    { key: "support", href: "/support" },
   ];
 
   useEffect(() => {
@@ -119,12 +119,15 @@ export default function PublicLayout() {
 
   const navigateToSection = (event, href) => {
     event.preventDefault();
-    setSelectedActiveSection(href);
     setMenuOpen(false);
 
-    const sectionId = href.slice(1);
-    if (location.pathname === "/") {
-      document.getElementById(sectionId)?.scrollIntoView({
+    if (href.startsWith("/")) {
+      navigate(href);
+      return;
+    }
+
+    if (location.pathname === "/" && location.hash === href) {
+      document.getElementById(href.slice(1))?.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
@@ -164,11 +167,13 @@ export default function PublicLayout() {
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <nav className="hidden items-center gap-9 md:flex">
             {navItems.map((item) => {
-              const isActive = activeSection === item.href;
+              const isActive = item.href.startsWith("/")
+                ? location.pathname === item.href
+                : activeSection === item.href;
               return (
                 <a
-                  key={item.href}
-                  href={`/${item.href}`}
+                  key={item.key}
+                  href={item.href.startsWith("/") ? item.href : `/${item.href}`}
                   onClick={(event) => navigateToSection(event, item.href)}
                   className={`relative py-2 text-sm font-semibold transition-all duration-300 ${
                     isActive
@@ -217,16 +222,25 @@ export default function PublicLayout() {
             exit={{ opacity: 0, y: -8 }}
             className={`fixed left-4 right-4 top-18 z-40 flex flex-col rounded-2xl border p-3 shadow-2xl md:hidden ${surface}`}
           >
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={`/${item.href}`}
-                onClick={(event) => navigateToSection(event, item.href)}
-                className={`border-b px-3 py-3 text-sm last:border-0 ${dark ? "border-white/10" : "border-slate-100"}`}
-              >
-                {label(item.key)}
-              </a>
-            ))}
+            {navItems
+              .filter((item) => item.key !== "support")
+              .map((item) => (
+                <a
+                  key={item.key}
+                  href={item.href.startsWith("/") ? item.href : `/${item.href}`}
+                  onClick={(event) => navigateToSection(event, item.href)}
+                  className={`border-b px-3 py-3 text-sm last:border-0 ${dark ? "border-white/10" : "border-slate-100"}`}
+                >
+                  {label(item.key)}
+                </a>
+              ))}
+            <Link
+              to="/support"
+              onClick={() => setMenuOpen(false)}
+              className={`border-b px-3 py-3 text-sm font-semibold last:border-0 ${dark ? "border-white/10" : "border-slate-100"} text-violet-500`}
+            >
+              {label("support")}
+            </Link>
             <div className="flex items-center justify-between gap-3 border-b px-3 py-3 sm:hidden">
               <span className={`text-sm ${muted}`}>{label("language")}</span>
               <LanguageSwitcher className="w-auto" />

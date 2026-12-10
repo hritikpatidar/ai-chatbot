@@ -91,6 +91,7 @@ export default function PublicLayout() {
     : "bg-white/90 border-slate-200";
   const labels = publicLabels[language === "hi" ? "hi" : "en"];
   const label = (key) => labels[key] ?? t(key);
+  const isLoginPage = location.pathname === "/login";
 
   const navItems = [
     { key: "home", href: "#home" },
@@ -195,13 +196,15 @@ export default function PublicLayout() {
             <LanguageSwitcher className="w-full" />
           </div>
           <ThemeToggleButton />
-          <button
-            type="button"
-            onClick={() => setShowRoleModal(true)}
-            className="hidden h-10 items-center gap-2 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 px-4 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition hover:-translate-y-0.5 sm:flex"
-          >
-            {label("login")} <ArrowUpRight size={16} />
-          </button>
+          {!isLoginPage && (
+            <button
+              type="button"
+              onClick={() => setShowRoleModal(true)}
+              className="hidden h-10 items-center gap-2 rounded-xl bg-linear-to-r from-violet-600 to-blue-500 px-4 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition hover:-translate-y-0.5 sm:flex"
+            >
+              {label("login")} <ArrowUpRight size={16} />
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setMenuOpen((isOpen) => !isOpen)}
@@ -245,16 +248,18 @@ export default function PublicLayout() {
               <span className={`text-sm ${muted}`}>{label("language")}</span>
               <LanguageSwitcher className="w-auto" />
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                setShowRoleModal(true);
-              }}
-              className="flex items-center justify-between px-3 py-3 text-left text-sm font-bold text-violet-500"
-            >
-              {label("login")} <ArrowRight size={16} />
-            </button>
+            {!isLoginPage && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setShowRoleModal(true);
+                }}
+                className="flex items-center justify-between px-3 py-3 text-left text-sm font-bold text-violet-500"
+              >
+                {label("login")} <ArrowRight size={16} />
+              </button>
+            )}
           </motion.nav>
         )}
       </AnimatePresence>
@@ -262,7 +267,11 @@ export default function PublicLayout() {
       <Outlet />
 
       <footer
-        className={`border-t ${dark ? "border-white/10" : "border-slate-200"}`}
+        className={`border-t backdrop-blur-xl transition-colors duration-300 ${
+          dark
+            ? "border-white/10 bg-[#080b14]/90"
+            : "border-slate-200 bg-white/90"
+        }`}
       >
         <div className="mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-2 gap-x-6 gap-y-8 py-8 sm:gap-9 sm:py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div className="col-span-2 sm:col-span-2 lg:col-span-1">

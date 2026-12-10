@@ -87,9 +87,9 @@ export default function TermsConditions() {
               {t("Legal")} {t("Agreement")}
             </div>
 
-            <h1 className="text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-black leading-[1.2] tracking-tight sm:text-5xl lg:text-6xl">
               {t("Terms that keep")}
-              <span className="mt-1 block bg-linear-to-r from-sky-600 to-cyan-500 bg-clip-text text-transparent dark:from-sky-300 dark:to-cyan-300">
+              <span className="mt-1 block bg-linear-to-r from-sky-600 to-cyan-500 bg-clip-text pb-1 text-transparent dark:from-sky-300 dark:to-cyan-300">
                 {t("things clear.")}
               </span>
             </h1>
